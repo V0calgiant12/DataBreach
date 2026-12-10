@@ -112,15 +112,10 @@ public class PlayerCrouching : PlayerAbstract
             {
                 player.playerData.crouching = false;
             }
-            if(player.playerData.coyoteTimeCounter < 0)
-            {
-                player.playerData.coyoteTimeCounter = 0.017f;
-            }
-            if(player.playerData.coyoteTimeCounter == 0)
+            if(player.playerData.coyoteTimeCounter <= 0)
             {
                 player.SwitchState(player.AirState);
                 player.currentState.UpdateState(player);
-                player.playerData.anim.SetBool(player.crouching, false);
                 return;
             }
         }

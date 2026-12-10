@@ -31,7 +31,7 @@ public class GroundCheck : MonoBehaviour
     }
     private void OnTriggerExit2D(Collider2D other) 
     {
-        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone") || other.gameObject.CompareTag("Wood"))
+        if (other.isTrigger == false && other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone") || other.gameObject.CompareTag("Wood"))
         {
             _IsGrounded = false;
         }
@@ -66,9 +66,13 @@ public class GroundCheck : MonoBehaviour
         {
             playerStateManager.UpdateSounds();
         }
-        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood"))
+        if (other.isTrigger == false && (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood")))
         {
             _IsGrounded = true;
+        }
+        else
+        {
+            _IsGrounded = false;
         }
     }
 }
