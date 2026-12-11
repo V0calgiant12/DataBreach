@@ -108,12 +108,14 @@ public class PlayerCrouching : PlayerAbstract
         // Check if grounded
         if (!GroundCheck.Instance._IsGrounded)
         {
-            if(SettingsData.Instance._ToggleCrouch != true)
-            {
-                player.playerData.crouching = false;
-            }
+            
             if(player.playerData.coyoteTimeCounter <= 0)
             {
+                if(SettingsData.Instance._ToggleCrouch != true)
+                {
+                    player.playerData.crouching = false;
+                }
+                player.playerData.anim.SetBool(player.crouching, false);
                 player.SwitchState(player.AirState);
                 player.currentState.UpdateState(player);
                 return;
