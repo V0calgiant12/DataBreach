@@ -11,15 +11,37 @@ public class PlatformFallThrough : MonoBehaviour
             hitbox.isTrigger = true;
             downCounter = 0f;
         }
-        if (UserInput.Instance.KeyDownCrouch)
+        if(SettingsData.Instance._ToggleCrouch != true)
         {
-            if(downCounter > 0)
+            if (UserInput.Instance.KeyDownCrouch)
             {
-                hitbox.isTrigger = true;
+                if(downCounter > 0)
+                {
+                    hitbox.isTrigger = true;
+                    downCounter = 0f;
+                }
+                downCounter = 0.75f;
+            }
+            downCounter -= Time.deltaTime;
+        }
+        else
+        {
+            if(UserInput.Instance.MovementInput.y < -0.5f)
+            {
+                downCounter += Time.deltaTime;
+                if(downCounter > 0.3f)
+                {
+                    hitbox.isTrigger = true;
+                }
+            }
+            else
+            {
                 downCounter = 0f;
             }
-            downCounter = 0.75f;
         }
-        downCounter -= Time.deltaTime;
+        if(Time.timeScale == 0)
+        {
+            downCounter = 0;
+        }
     }
 }
