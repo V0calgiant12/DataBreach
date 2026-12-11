@@ -337,10 +337,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55295a0829dd2634896dfd9b6568e04c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sawblade
-  sawbladeTime: 60
   activeDistance: 10
   upDistance: 1
-  upTime: 20
+  sawbladeTime: 1
+  upTime: 0.33
   SawbladeDirection: 1
   sprite: {fileID: 7099314801633141336}
   DetectPlayerLeft: {fileID: 2608216859155230771}
@@ -370,6 +370,7 @@ MonoBehaviour:
   hitSound: {fileID: 8300000, guid: c426778c5b2d53b43b5b8abb4a1ec5b6, type: 3}
   deathSound: {fileID: 0}
   volume: 1
+  pitchVariance: {x: 1, y: 1}
   health: 9999
   knockbackReduction: {x: 1, y: 1}
   knockbackImmune: 1
