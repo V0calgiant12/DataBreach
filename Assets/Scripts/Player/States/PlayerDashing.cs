@@ -53,7 +53,10 @@ public class PlayerDashing : PlayerAbstract
         if(dashTimer <= 0 && !player.playerData.anim.GetBool(player.attacking))
         {
             player.playerData.anim.SetBool(player.currentlyFixed,true);
-            player.playerData.jumpBufferCounter = 0;
+            if(player.playerData.jumpBufferCounter < -0.083)
+            {
+                player.playerData.jumpBufferCounter = 0;
+            }
             player.playerData.coyoteTimeCounter = 0;
             player.SwitchState(player.AirState);
             if (!attacked)

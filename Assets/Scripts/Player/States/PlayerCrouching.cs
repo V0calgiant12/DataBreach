@@ -108,7 +108,6 @@ public class PlayerCrouching : PlayerAbstract
         // Check if grounded
         if (!GroundCheck.Instance._IsGrounded)
         {
-            
             if(player.playerData.coyoteTimeCounter <= 0)
             {
                 if(SettingsData.Instance._ToggleCrouch != true)

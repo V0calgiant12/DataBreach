@@ -17,7 +17,7 @@ public class PlayerUpdate : PlayerAbstract
         if(UserInput.Instance.KeyDownJump || SettingsData.Instance._UpToJump && UserInput.Instance.KeyDownUpInput)
         {
             //Debug.Log("Jump");
-            player.playerData.jumpBufferCounter = 0.167f;
+            player.playerData.jumpBufferCounter = 0.3f;
         }
         
         // Toggle sprint
