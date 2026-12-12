@@ -10,6 +10,7 @@ public class ContactDamage : MonoBehaviour
     [SerializeField] private bool rotationDependant = false;
     [SerializeField] private bool ignoreIFrames = false;
     [SerializeField] private bool damageEnemies = false;
+    [SerializeField] private Vector2 enemyKnockbackMult;
     private bool damagedPlayer = false;
 
     void OnTriggerStay2D(Collider2D collision)
@@ -72,7 +73,7 @@ public class ContactDamage : MonoBehaviour
                             break;
                     }
                 }
-                collision.GetComponentInChildren<EnemyHit>().DamageEnemy(1, appliedKnockback.x, appliedKnockback.y, transform.position.x);
+                collision.GetComponentInChildren<EnemyHit>().DamageEnemy(1, appliedKnockback.x * enemyKnockbackMult.x, appliedKnockback.y * enemyKnockbackMult.y, transform.position.x);
             }
         }
     }
