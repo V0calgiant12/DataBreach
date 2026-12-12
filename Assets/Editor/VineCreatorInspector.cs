@@ -17,5 +17,9 @@ public class VineCreatorInspector : Editor
         {
             script.RefreshVines();
         }
+        if(GUILayout.Button("Refresh ALL Vines"))
+        {
+            VineCreator.refreshAll = true;
+        }
     }
 }

@@ -9,6 +9,43 @@ public class VineCreator : MonoBehaviour
     public int vineLength = 3;
     public float vineUpdateOffset;
     private string vinePath;
+    [Header("Wind")]
+    public float windStrength = 100;
+    public float windVariance = 25;
+    public float windSpeed = 1;
+    public static bool killAll = false;
+    public static bool refreshAll = false;
+    private bool killed;
+    private bool refreshed;
+    void Update()
+    {
+        if(killAll && killed)
+        {
+            killAll = false;
+        }
+        if (!killAll)
+        {
+            killed = false;
+        }
+        if (killAll && !killed)
+        {
+            RemoveVines();
+            killAll = false;
+        }
+        if(refreshAll && refreshed)
+        {
+            refreshAll = false;
+        }
+        if (!refreshAll)
+        {
+            refreshed = false;
+        }
+        if (refreshAll && !refreshed)
+        {
+            RefreshVines();
+            refreshed = true;
+        }
+    }
     public void RefreshVines()
     {
         vinePath = prefab.GetComponent<VineUpdater>().texturePath;
@@ -32,6 +69,7 @@ public class VineCreator : MonoBehaviour
     {
         GameObject[] vines = null;
         Array.Resize(ref vines, vineLength);
+        float randomOffset = UnityEngine.Random.Range(0f,5f);
         for(int i = 0; i < vineLength; i++)
         {
             Instantiate(prefab,new Vector2(transform.position.x,transform.position.y-i-0.5f),transform.rotation).transform.SetParent(transform);
@@ -65,6 +103,10 @@ public class VineCreator : MonoBehaviour
             }
             vines[i].GetComponent<VineUpdater>().sectionCount = i;
             vines[i].GetComponent<VineUpdater>().updateOffset = vineUpdateOffset;
+            vines[i].GetComponent<VineUpdater>().windSpeed = windSpeed;
+            vines[i].GetComponent<VineUpdater>().windStrength = windStrength;
+            vines[i].GetComponent<VineUpdater>().windVariance = windVariance;
+            vines[i].GetComponent<VineUpdater>().windOffset = randomOffset;
         }
         foreach(GameObject vine in vines)
         {

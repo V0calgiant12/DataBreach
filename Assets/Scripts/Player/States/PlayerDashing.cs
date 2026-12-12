@@ -136,7 +136,6 @@ public class PlayerDashing : PlayerAbstract
     }
     public override void LeaveState(PlayerStateManager player)
     {
-        Debug.Log(dashTimer);
         if(dashTimer > 0)
         {
             player.playerData.anim.SetTrigger(player.next);
