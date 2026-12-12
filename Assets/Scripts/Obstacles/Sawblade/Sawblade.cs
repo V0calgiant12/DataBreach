@@ -5,32 +5,41 @@ using UnityEngine.Audio;
 public class Sawblade : MonoBehaviour
 {
     [Header("Sawblade Settings:")]
-    public float activeDistance = 10f;
-    public float upDistance = 1f;
+    [SerializeField] private float activeDistance = 10f;
+    [SerializeField] private float upDistance = 1f;
     [Tooltip("Time it takes for the sawblade to make it from one side to the other.")]
-    public float sawbladeTime = 1;
+    [SerializeField] private float sawbladeTime = 1;
     [Tooltip("How long it takes for the sawblade to go up/down.")]
-    public float upTime = 0.334f;
+    [SerializeField] private float upTime = 0.334f;
     public enum LeftRight
     {
         Left,
         Right,
     }
     public LeftRight SawbladeDirection;
+    [SerializeField] private bool playerDetected;
     [Header("Sawblade References:")]
     [SerializeField] private GameObject sprite;
-    public GameObject DetectPlayerLeft;
-    public GameObject DetectPlayerRight;
-    public GameObject SawbladeHitbox;
-    public Rigidbody2D sawbladeRb;
-    public AudioSource SawbladeAudioSource;
-    public float SawbladeSpinVolume;
-    private bool playerDetected;
+    [SerializeField] private GameObject DetectPlayerLeft;
+    [SerializeField] private GameObject DetectPlayerRight;
+    [SerializeField] private GameObject SawbladeHitbox;
+    [SerializeField] private Rigidbody2D sawbladeRb;
+    [SerializeField] private AudioSource SawbladeAudioSource;
+    [SerializeField] private float SawbladeSpinVolume;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Reset();
+        sawbladeRb = GetComponent<Rigidbody2D>();
+    }
+    public void Reset()
+    {
+        gameObject.SetActive(true);
+        transform.localPosition = new Vector3(0,0);
         // Depending on the sawblades dircection its set to, it will set the opposite player detector to false
+        DetectPlayerLeft.SetActive(true);
+        DetectPlayerRight.SetActive(true);
         if (SawbladeDirection == LeftRight.Right)
         {
             DetectPlayerLeft.SetActive(false);
@@ -39,7 +48,6 @@ public class Sawblade : MonoBehaviour
         {
             DetectPlayerRight.SetActive(false);
         }
-        sawbladeRb = GetComponent<Rigidbody2D>();
         playerDetected = false;
     }
 
@@ -48,6 +56,10 @@ public class Sawblade : MonoBehaviour
     {
         sprite.transform.Rotate(0,0,5f * ((SawbladeDirection == LeftRight.Right) ? -1f : 1f));
         // Sets the sounds volume to the audio sources volume
+        if(SawbladeSpinVolume > 1)
+        {
+            SawbladeSpinVolume = 1;
+        }
         SawbladeAudioSource.volume = SawbladeSpinVolume;
     }
     void OnTriggerEnter2D(Collider2D other)
@@ -73,8 +85,8 @@ public class Sawblade : MonoBehaviour
         while (upDistance > transform.localPosition.y)
         {
             elapsed += Time.deltaTime;
-            SawbladeSpinVolume += Time.timeScale == 1 ? upDistance/upTime : 0;
-            transform.localPosition = new Vector2(transform.localPosition.x, upDistance/upTime * elapsed + startingY); // d=r/t, r=d*t
+            SawbladeSpinVolume += upDistance/upTime * Time.deltaTime;
+            transform.localPosition = new Vector2(transform.localPosition.x, upDistance/upTime * elapsed + startingY);
             //Debug.Log("UpTime: " + upTime + " UpDist: " + upDistance + " Elapsed: " + elapsed + " StartingY: " + startingY + " Combined: " + (upDistance/upTime * elapsed + startingY));
             if(transform.localPosition.y >= upDistance / 2 && !moving)
             {
@@ -112,11 +124,11 @@ public class Sawblade : MonoBehaviour
         while (0 < transform.localPosition.y)
         {
             elapsed += Time.deltaTime;
-            SawbladeSpinVolume -= Time.timeScale == 1 ? upDistance/upTime : 0;
+            SawbladeSpinVolume -= upDistance/upTime * Time.deltaTime;
             transform.localPosition = new Vector2(transform.localPosition.x, -1 * upDistance/upTime * elapsed + startingY);
             //Debug.Log("UpTime: " + upTime + " UpDist: " + upDistance + " Elapsed: " + elapsed + " StartingY: " + startingY + " Combined: " + (-1*upDistance/upTime * elapsed + startingY));
             yield return null;
         }
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 }

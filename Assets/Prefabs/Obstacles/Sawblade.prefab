@@ -88,7 +88,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1036726654948558092}
   - component: {fileID: 3028491229919167714}
-  - component: {fileID: 5460656413594636611}
+  - component: {fileID: 6218183601922183307}
   m_Layer: 10
   m_Name: SawbladeHitbox
   m_TagString: Untagged
@@ -157,7 +157,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &5460656413594636611
+--- !u!114 &6218183601922183307
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -166,9 +166,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 3016243087939486531}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c491cf8dd2ffd14592a9fcc49314f03, type: 3}
+  m_Script: {fileID: 11500000, guid: 7a667a26981cea94380769adee02304f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SawbladeHitbox
+  m_EditorClassIdentifier: Assembly-CSharp::ContactDamage
+  StopAtOneHp: 0
+  knockback: {x: 10, y: 7}
+  rotationDependant: 0
+  ignoreIFrames: 0
 --- !u!1 &3519825519205016457
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,7 +612,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2109123155
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8681853673587640752, guid: 448fce7586f4a0a43ad4bac4880bcc16, type: 3}
@@ -700,7 +704,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2109123155
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 79f9826bbd2043e4991b2b311d90ae74, type: 3}
