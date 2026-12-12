@@ -173,6 +173,7 @@ MonoBehaviour:
   knockback: {x: 10, y: 7}
   rotationDependant: 0
   ignoreIFrames: 0
+  damageEnemies: 1
 --- !u!1 &3519825519205016457
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,6 +347,7 @@ MonoBehaviour:
   sawbladeTime: 1
   upTime: 0.33
   SawbladeDirection: 1
+  playerDetected: 0
   sprite: {fileID: 7099314801633141336}
   DetectPlayerLeft: {fileID: 2608216859155230771}
   DetectPlayerRight: {fileID: 3519825519205016457}

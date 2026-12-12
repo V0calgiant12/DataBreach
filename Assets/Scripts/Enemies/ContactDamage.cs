@@ -9,6 +9,7 @@ public class ContactDamage : MonoBehaviour
     private Vector2 appliedKnockback;
     [SerializeField] private bool rotationDependant = false;
     [SerializeField] private bool ignoreIFrames = false;
+    [SerializeField] private bool damageEnemies = false;
     private bool damagedPlayer = false;
 
     void OnTriggerStay2D(Collider2D collision)
@@ -42,6 +43,36 @@ public class ContactDamage : MonoBehaviour
                     damagedPlayer = true;
                 }
                 PlayerStateManager.Instance.DamagePlayer(appliedKnockback.x, appliedKnockback.y, 0.5f, ignoreIFrames, transform.position.x, false);
+            }
+        }
+    }
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy") && damageEnemies)
+        {
+            if(!StopAtOneHp || StopAtOneHp && collision.GetComponentInChildren<EnemyHit>().trackedHealth != 1)
+            {
+                appliedKnockback = knockback;
+                if (rotationDependant)
+                {
+                    //Debug.Log(transform.eulerAngles.z);
+                    switch (transform.eulerAngles.z)
+                    {
+                        case (0):
+                            // Nothing changes.
+                            break;
+                        case(90):
+                            appliedKnockback = new Vector2(knockback.x*1.5f, knockback.y*0.5f);
+                            break;
+                        case(180):
+                            appliedKnockback = new Vector2(knockback.x*0.5f, knockback.y*-1);
+                            break;
+                        case(270):
+                            appliedKnockback = new Vector2(knockback.x*1.5f, knockback.y*0.5f);
+                            break;
+                    }
+                }
+                collision.GetComponentInChildren<EnemyHit>().DamageEnemy(1, appliedKnockback.x, appliedKnockback.y, transform.position.x);
             }
         }
     }
