@@ -477,6 +477,10 @@ public class CommandMenu : MonoBehaviour
     }
     void SaveCommandToList(string newCommand)
     {
+        if(newCommand == "")
+        {
+            return;
+        }
         Array.Resize(ref previousCommands, previousCommands.Length + 1);
         for(int i = previousCommands.Length-1; i > 1; i--)
         {

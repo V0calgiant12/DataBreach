@@ -310,7 +310,10 @@ public class PlayerStateManager : MonoBehaviour
             //PlayerFlash(1);
             playerData.anim.SetBool(hit, true);
             TriggerShake.Instance.BurstShake(3,2,false,0f);
-            playerData.playerHealth = playerData.playerHealth - 1;
+            if(playerData.iFrames < 0)
+            {
+                playerData.playerHealth = playerData.playerHealth - 1;
+            }
             audioSource.PlaySound(_PlayerHit,1,UnityEngine.Random.Range(0.6f,1.3f),0,1,transform.position);
             //Debug.Log(playerData.playerHealth);
             if (nonDirectional) // Non-Directional (based on player direction)
@@ -321,7 +324,7 @@ public class PlayerStateManager : MonoBehaviour
             {
                 StartCoroutine(StunPlayer((xLaunch+0)*(transform.position.x <= damageSourceX ? -1 : 1), yLaunch+0,timer,transform.position.x <= damageSourceX ? -1 : 1,yLaunch<0 ? -1 : 1));
             }
-            playerData.iFrames = 2;
+            playerData.iFrames = overrideIFrames ? 0.75f : 2;
             PlayerFlash(1,0);
             PlayerFlash(2,0);
         }
