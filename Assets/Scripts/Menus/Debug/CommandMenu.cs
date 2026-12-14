@@ -1,11 +1,8 @@
 using System;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
 public class CommandMenu : MonoBehaviour
 {
@@ -17,7 +14,7 @@ public class CommandMenu : MonoBehaviour
     [SerializeField] private string[] previousCommands;
     private int previousCommandIndex;
     private bool darkmode = false;
-    public string[] CommandList {get;} = {"help","save","loadscene <int>","sethealth <int>","setmaxhealth <int>","setcheckpoint <x> <y>","tp <x> <y>","reload","resetcheckpoint","return","darkMode <bool>","givecoin","takecoin","shake <float> <float>","burstshake <float> <float> <bool> <float>"}; 
+    public string[] CommandList {get;} = {"help","save","loadscene <int>","sethealth <int>","setmaxhealth <int>","setcheckpoint <x> <y>","tp <x> <y>","reload","resetcheckpoint","return","darkMode <bool>","givecoin","takecoin","shake <float> <float>","burstshake <float> <float> <bool> <float>","forcefps <int>"}; 
     void Start()
     {
         Array.Resize(ref previousCommands,1);
@@ -412,6 +409,18 @@ public class CommandMenu : MonoBehaviour
                 else
                 {
                     LogOutput("ERROR: No shakeable camera in this scene.");
+                }
+                return;
+            case("forcefps"):
+                if (Int32.TryParse(commandSplit[1], out number))
+                {
+                    SettingsData.Instance._MaxFrameRate = number;
+                    Application.targetFrameRate = number;
+                    LogOutput("Set target frame rate to " + number);
+                }
+                else
+                {
+                    LogOutput("ERROR: Number not provided or invalid. Must be int.");
                 }
                 return;
         }

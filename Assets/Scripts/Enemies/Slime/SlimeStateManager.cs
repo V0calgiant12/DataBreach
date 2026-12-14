@@ -15,7 +15,6 @@ public class SlimeStateManager : EnemyAbstract
     public float waterSpeedMulti = 1f;
 
     [Header("Detection")]
-    public LayerMask groundLayer;
     public bool floating;
 
     [Header("Variables")]

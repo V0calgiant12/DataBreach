@@ -81763,7 +81763,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 3
+      m_TileSpriteIndex: 12
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -91080,8 +91080,8 @@ Tilemap:
     m_Data: {fileID: -625964717, guid: 5ef54b6792847224a963972005af4127, type: 3}
   - m_RefCount: 14
     m_Data: {fileID: -1708177072, guid: 5ef54b6792847224a963972005af4127, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -190328362, guid: 5ef54b6792847224a963972005af4127, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 8
     m_Data: {fileID: 296541093, guid: 5ef54b6792847224a963972005af4127, type: 3}
   - m_RefCount: 30
@@ -91098,8 +91098,8 @@ Tilemap:
     m_Data: {fileID: -435159236, guid: 5ef54b6792847224a963972005af4127, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: -1911705698, guid: 5ef54b6792847224a963972005af4127, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -190328362, guid: 5ef54b6792847224a963972005af4127, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 942
     m_Data:
@@ -284310,7 +284310,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4155331206457037980, guid: f972055cfde325244a13cd57ab0b8fca, type: 3}
-      insertIndex: -1
+      insertIndex: 1
       addedObject: {fileID: 1688109292}
   m_SourcePrefab: {fileID: 100100000, guid: f972055cfde325244a13cd57ab0b8fca, type: 3}
 --- !u!4 &1688109290 stripped
@@ -284353,7 +284353,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

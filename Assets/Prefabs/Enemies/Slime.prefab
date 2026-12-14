@@ -231,6 +231,8 @@ MonoBehaviour:
   knockback: {x: 5, y: 5}
   rotationDependant: 0
   ignoreIFrames: 0
+  damageEnemies: 0
+  enemyKnockbackMult: {x: 0, y: 0}
 --- !u!82 &4986386367766769081
 AudioSource:
   m_ObjectHideFlags: 0
@@ -847,7 +849,7 @@ Rigidbody2D:
     m_Bits: 64
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!114 &3052226611263945404
 MonoBehaviour:
