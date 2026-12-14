@@ -5,7 +5,7 @@ using UnityEngine.Audio;
 public class Sawblade : MonoBehaviour
 {
     [Header("Sawblade Settings:")]
-    [SerializeField] private float activeDistance = 10f;
+    float activeDistance = 10f;
     [SerializeField] private float upDistance = 1f;
     [Tooltip("Time it takes for the sawblade to make it from one side to the other.")]
     [SerializeField] private float sawbladeTime = 1;
@@ -20,8 +20,7 @@ public class Sawblade : MonoBehaviour
     [SerializeField] private bool playerDetected;
     [Header("Sawblade References:")]
     [SerializeField] private GameObject sprite;
-    [SerializeField] private GameObject DetectPlayerLeft;
-    [SerializeField] private GameObject DetectPlayerRight;
+    [SerializeField] private GameObject DetectPlayer;
     [SerializeField] private GameObject SawbladeHitbox;
     [SerializeField] private Rigidbody2D sawbladeRb;
     [SerializeField] private AudioSource SawbladeAudioSource;
@@ -32,22 +31,15 @@ public class Sawblade : MonoBehaviour
     {
         Reset();
         sawbladeRb = GetComponent<Rigidbody2D>();
+        
     }
     public void Reset()
     {
         gameObject.SetActive(true);
         transform.localPosition = new Vector3(0,0);
         // Depending on the sawblades dircection its set to, it will set the opposite player detector to false
-        DetectPlayerLeft.SetActive(true);
-        DetectPlayerRight.SetActive(true);
-        if (SawbladeDirection == LeftRight.Right)
-        {
-            DetectPlayerLeft.SetActive(false);
-        }
-        if (SawbladeDirection == LeftRight.Left)
-        {
-            DetectPlayerRight.SetActive(false);
-        }
+        DetectPlayer.SetActive(true);
+        activeDistance = DetectPlayer.GetComponent<BoxCollider2D>().size.x;
         playerDetected = false;
     }
 
@@ -67,8 +59,7 @@ public class Sawblade : MonoBehaviour
         // If the player isnt already detected and the player goes into the player detector trigger, it will set the player detects to false, play the sawblade cutting sound on loop, and start a coroutine
         if ((other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Enemy")) && (!playerDetected))
         {
-            DetectPlayerLeft.SetActive(false);
-            DetectPlayerRight.SetActive(false);
+            DetectPlayer.SetActive(false);
             SawbladeAudioSource.Play();
             //StartCoroutine(Move());
             StartCoroutine(SawbladeUp());
