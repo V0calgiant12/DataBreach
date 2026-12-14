@@ -10,13 +10,19 @@ public class WaterDetect : MonoBehaviour
     private float baseGravity;
     private float baseLinearDamp;
     private float baseAngularDamp;
-    
+    private float splashDelay = 0.2f;
+    private float delayTimer;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         baseGravity = rb.gravityScale;
         baseLinearDamp = rb.linearDamping;
         baseAngularDamp = rb.angularDamping;
+    }
+    void Update()
+    {
+        delayTimer += Time.deltaTime;
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -30,6 +36,12 @@ public class WaterDetect : MonoBehaviour
         {
             SpawnSplashParticles(other.gameObject);
             audioSource.PlaySound(waterLand,0.8f,Random.Range(0.8f,1.2f),1,1,transform.position);
+            switch(gameObject.name)
+            {
+                case("Slime"):
+                    //gameObject.GetComponent<ForceManager>().AddForce(0,-15f);
+                    break;
+            }
         }
     }
 
@@ -61,7 +73,7 @@ public class WaterDetect : MonoBehaviour
                         SlimeStateManagerRef.waterSpeedMulti = 2f;
                         SlimeStateManagerRef.waterJumpMulti = 1f;
                         SlimeStateManagerRef.floating = true;
-                        rb.gravityScale = -1;
+                        SlimeStateManagerRef.floatingType = SlimeStateManager.FloatingType.Liquid;
                         break;
                     case("Goblin"):
                         GoblinStateManager goblinStateManager;
@@ -112,10 +124,16 @@ public class WaterDetect : MonoBehaviour
     }
     private void SpawnSplashParticles(GameObject other)
     {
+        if (gameObject.CompareTag("Enemy") && delayTimer < splashDelay)
+        {
+            // Splash particle is on cooldown
+            return;
+        }
         ParticleSpawner ps = other.GetComponent<ParticleSpawner>();
         RaycastHit2D down = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y + 0.5f),Vector2.down,2.5f,LayerMask.GetMask("Water"));
         Debug.DrawRay(new Vector2(transform.position.x, transform.position.y + 0.5f),Vector2.down*2.5f,Color.skyBlue);
         ps.SpawnParticle("WaterSplash",new Vector2(transform.position.x, Mathf.Round(down.point.y)));
         ps.SpawnParticle("BigSplash",new Vector2(transform.position.x, Mathf.Round(down.point.y)+0.6f));
+        delayTimer = 0;
     }
 }

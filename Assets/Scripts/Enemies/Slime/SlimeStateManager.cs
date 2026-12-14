@@ -8,14 +8,21 @@ public class SlimeStateManager : EnemyAbstract
     public enum State { Idle, Chase, Dead}
     public State currentState = State.Idle;
 
-    [Header("Jump Settings")]
+    [Header("Settings")]
     public float jumpForce = 5f;      // Upward power
     public float waterJumpMulti = 1f;
     public float forwardForce = 1f;   // Horizontal power toward player
     public float waterSpeedMulti = 1f;
+    public float liquidFloatSpeed = 4f;
 
     [Header("Detection")]
     public bool floating;
+    public enum FloatingType
+    {
+        AirGust,
+        Liquid
+    }
+    public FloatingType floatingType;
 
     [Header("Variables")]
     public bool slimeLeftOrRight;
@@ -39,6 +46,7 @@ public class SlimeStateManager : EnemyAbstract
     {
         StopCoroutine(SlimeUpdate());
         StartCoroutine(SlimeUpdate());
+        InvokeRepeating("WaterPhysicsUpdate", 0, 0.033f);
     }
     void Start()
     {
@@ -66,6 +74,13 @@ public class SlimeStateManager : EnemyAbstract
         if (groundCheck._IsGrounded && Mathf.Abs(slimeRb.linearVelocityX) > 5 && !enemyHit._DamageTaken)
         {
             slimeRb.linearVelocityX = slimeRb.linearVelocityX > 0 ? 5 : -5;
+        }
+    }
+    void WaterPhysicsUpdate()
+    {
+        if (floating && floatingType == FloatingType.Liquid)
+        {
+            slimeRb.linearVelocityY += liquidFloatSpeed;
         }
     }
     private IEnumerator SlimeUpdate()

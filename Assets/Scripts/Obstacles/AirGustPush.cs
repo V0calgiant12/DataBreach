@@ -44,6 +44,7 @@ public class AirGustPush : MonoBehaviour
                         SlimeStateManager SlimeStateManagerRef;
                         SlimeStateManagerRef = other.gameObject.GetComponent<SlimeStateManager>();
                         SlimeStateManagerRef.floating = true;
+                        SlimeStateManagerRef.floatingType = SlimeStateManager.FloatingType.AirGust;
                         return;
                 }
             }
