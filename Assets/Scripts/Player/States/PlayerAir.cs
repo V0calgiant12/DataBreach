@@ -223,7 +223,7 @@ public class PlayerAir : PlayerAbstract
 
         // Heavy Fall
         float fallDistance = yFallStart - player.transform.position.y;
-        if(fallDistance > 12.5)
+        if(fallDistance > 12.5 && !player.playerData.inLiquid)
         {
             shakeOnLand = true;
             shakeIntensityLvl = fallDistance/1.6f + Mathf.Abs(player.playerData.PlayerRb.linearVelocityY)/3.5f;
