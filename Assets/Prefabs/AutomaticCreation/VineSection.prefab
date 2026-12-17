@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 4456375814493003614}
   m_Layer: 10
   m_Name: VineSection
-  m_TagString: Untagged
+  m_TagString: Breakable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -271,3 +271,9 @@ MonoBehaviour:
   texturePath: Objects/Vines
   sectionCount: 0
   updateOffset: 0
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
+  windOffset: 0
+  windAcceleration: 0
+  windMult: 0

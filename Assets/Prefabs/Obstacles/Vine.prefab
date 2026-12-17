@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3660612792585047719}
   - component: {fileID: 7158353933822138399}
+  - component: {fileID: 5216878982628192456}
   m_Layer: 0
   m_Name: Vine
   m_TagString: Untagged
@@ -50,6 +51,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VineCreator
   prefab: {fileID: 7351083664282948228, guid: a9689064122df6c41a085aea5edf01ec, type: 3}
   vineLength: 4
+  vineUpdateOffset: 0
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
+--- !u!114 &5216878982628192456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2169302967233401020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b679e1fd281d32f4cacb82a0ae569fb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VineWindSettingsHolder
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
 --- !u!1 &6145423364812967060
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,6 +288,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   deathSound: {fileID: 8300000, guid: b17471b81556df343be81d50ad9bf15c, type: 3}
   volume: 1
+  pitchVariance: {x: 1, y: 1}
   health: 1
   knockbackReduction: {x: 1, y: 1}
   knockbackImmune: 0
@@ -319,6 +340,13 @@ MonoBehaviour:
   LinkedObjectBottom: {fileID: 6971973088387791262}
   texturePath: Objects/Vines
   sectionCount: 2
+  updateOffset: 0
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
+  windOffset: 0
+  windAcceleration: 0
+  windMult: 0
 --- !u!1 &6971973088387791262
 GameObject:
   m_ObjectHideFlags: 0
@@ -537,6 +565,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   deathSound: {fileID: 8300000, guid: b17471b81556df343be81d50ad9bf15c, type: 3}
   volume: 1
+  pitchVariance: {x: 1, y: 1}
   health: 1
   knockbackReduction: {x: 1, y: 1}
   knockbackImmune: 0
@@ -588,6 +617,13 @@ MonoBehaviour:
   LinkedObjectBottom: {fileID: 6971973088387791262}
   texturePath: Objects/Vines
   sectionCount: 3
+  updateOffset: 0
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
+  windOffset: 0
+  windAcceleration: 0
+  windMult: 0
 --- !u!1 &7259796156650898032
 GameObject:
   m_ObjectHideFlags: 0
@@ -806,6 +842,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   deathSound: {fileID: 8300000, guid: b17471b81556df343be81d50ad9bf15c, type: 3}
   volume: 1
+  pitchVariance: {x: 1, y: 1}
   health: 1
   knockbackReduction: {x: 1, y: 1}
   knockbackImmune: 0
@@ -857,6 +894,13 @@ MonoBehaviour:
   LinkedObjectBottom: {fileID: 8215045030061054987}
   texturePath: Objects/Vines
   sectionCount: 0
+  updateOffset: 0
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
+  windOffset: 0
+  windAcceleration: 0
+  windMult: 0
 --- !u!1 &8215045030061054987
 GameObject:
   m_ObjectHideFlags: 0
@@ -1075,6 +1119,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   deathSound: {fileID: 8300000, guid: b17471b81556df343be81d50ad9bf15c, type: 3}
   volume: 1
+  pitchVariance: {x: 1, y: 1}
   health: 1
   knockbackReduction: {x: 1, y: 1}
   knockbackImmune: 0
@@ -1126,3 +1171,10 @@ MonoBehaviour:
   LinkedObjectBottom: {fileID: 6145423364812967060}
   texturePath: Objects/Vines
   sectionCount: 1
+  updateOffset: 0
+  windStrength: 100
+  windVariance: 25
+  windSpeed: 1
+  windOffset: 0
+  windAcceleration: 0
+  windMult: 0

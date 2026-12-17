@@ -6,6 +6,7 @@ public class SideCheck : MonoBehaviour
     
     [SerializeField] private PlayerData playerData;
     public bool _IsStone;
+    public bool _IsWood;
     public static SideCheck Instance;
     public GameObject collided;
     void Start()
@@ -15,7 +16,7 @@ public class SideCheck : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         collided = other.gameObject;
-        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone"))
+        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood"))
         {
             playerData.ricochet = gameObject.name== "LeftSide" ? 1:2;
             if(Mathf.Abs(playerData.PlayerRb.linearVelocityX) > 1)
@@ -32,11 +33,19 @@ public class SideCheck : MonoBehaviour
         {
             _IsStone = false;
         }
+        if (other.gameObject.CompareTag("Wood"))
+        {
+            _IsWood = true;
+        }
+        else
+        {
+            _IsWood = false;
+        }
     }
     private void OnTriggerExit2D(Collider2D other)
     {
         collided = other.gameObject;
-        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone"))
+        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood"))
         {
             playerData.ricochet = 0;
         }

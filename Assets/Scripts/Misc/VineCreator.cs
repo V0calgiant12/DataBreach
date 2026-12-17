@@ -9,10 +9,6 @@ public class VineCreator : MonoBehaviour
     public int vineLength = 3;
     public float vineUpdateOffset;
     private string vinePath;
-    [Header("Wind")]
-    public float windStrength = 100;
-    public float windVariance = 25;
-    public float windSpeed = 1;
     public static bool killAll = false;
     public static bool refreshAll = false;
     private bool killed;
@@ -103,9 +99,9 @@ public class VineCreator : MonoBehaviour
             }
             vines[i].GetComponent<VineUpdater>().sectionCount = i;
             vines[i].GetComponent<VineUpdater>().updateOffset = vineUpdateOffset;
-            vines[i].GetComponent<VineUpdater>().windSpeed = windSpeed;
-            vines[i].GetComponent<VineUpdater>().windStrength = windStrength;
-            vines[i].GetComponent<VineUpdater>().windVariance = windVariance;
+            vines[i].GetComponent<VineUpdater>().windSpeed = GetComponent<VineWindSettingsHolder>().windSpeed;
+            vines[i].GetComponent<VineUpdater>().windStrength = GetComponent<VineWindSettingsHolder>().windStrength;
+            vines[i].GetComponent<VineUpdater>().windVariance = GetComponent<VineWindSettingsHolder>().windVariance;
             vines[i].GetComponent<VineUpdater>().windOffset = randomOffset;
         }
         foreach(GameObject vine in vines)
