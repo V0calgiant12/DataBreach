@@ -35,7 +35,8 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Particles")]
     public ParticleSystem[] grassKickup;
     public ParticleSystem[] rockKickup;
-    public ParticleSystem waterTrail;
+    public ParticleSystem waterTrailUpper;
+    public ParticleSystem waterTrailLower;
     public ParticleSystem land;
     public ParticleSystem doubleJump;
     public ParticleSystem groundedJump;
@@ -276,7 +277,11 @@ public class PlayerStateManager : MonoBehaviour
         }
         else if (playerData.inLiquid)
         {
-            waterTrail.Play();
+            waterTrailLower.Play();
+            if (WaterHeadDetect._Submerged)
+            {
+                waterTrailUpper.Play();
+            }
         }
         else if(GroundCheck.Instance._IsWood)
         {

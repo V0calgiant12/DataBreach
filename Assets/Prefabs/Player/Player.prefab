@@ -121,6 +121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SideCheck
   playerData: {fileID: 11400000, guid: ef22878c3af9ca548a85988a7addec59, type: 2}
   _IsStone: 0
+  _IsWood: 0
   collided: {fileID: 0}
 --- !u!1 &582063357693864573
 GameObject:
@@ -437,6 +438,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7158185999836139111}
   - {fileID: 2595739416762371643}
   - {fileID: 6860179303536755765}
   - {fileID: 655437478673712635}
@@ -1345,7 +1347,9 @@ MonoBehaviour:
   _IsGrounded: 0
   _IsStone: 0
   _IsWood: 0
+  _IsLeaves: 0
   _InCutscene: 0
+  activelyColliding: 0
 --- !u!50 &5815840524265208408
 Rigidbody2D:
   serializedVersion: 5
@@ -1371,7 +1375,7 @@ Rigidbody2D:
     m_Bits: 65527
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!1 &3338007297544165330
 GameObject:
@@ -2865,7 +2869,8 @@ MonoBehaviour:
   rockKickup:
   - {fileID: 2138944847190084291}
   - {fileID: 4870089665773549739}
-  waterTrail: {fileID: 2709603689039310669}
+  waterTrailUpper: {fileID: 7118331944524787473}
+  waterTrailLower: {fileID: 2709603689039310669}
   land: {fileID: 2076303353464585288}
   doubleJump: {fileID: 1721082209610250949}
   groundedJump: {fileID: 837265724895682426}
@@ -3264,6 +3269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SideCheck
   playerData: {fileID: 11400000, guid: ef22878c3af9ca548a85988a7addec59, type: 2}
   _IsStone: 0
+  _IsWood: 0
   collided: {fileID: 0}
 --- !u!1 &8803401173055547854
 GameObject:
@@ -4211,7 +4217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4246,12 +4252,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 797609803600880183, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: ShapeModule.m_Scale.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 797609803600880183, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
       propertyPath: InitialModule.startSize.scalar
       value: 0.175
       objectReference: {fileID: 0}
     - target: {fileID: 8948662756262756961, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
       propertyPath: m_Name
-      value: WaterTrail
+      value: WaterTrailLower
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5875,6 +5885,81 @@ Transform:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5457350742974893984, guid: 809f185a6b4af9b45a535ed9b2f110e0, type: 3}
   m_PrefabInstance: {fileID: 6937930430979187453}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7627066780036943142
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1097815555750736804}
+    m_Modifications:
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 797609803600880183, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: ShapeModule.m_Scale.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 797609803600880183, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.175
+      objectReference: {fileID: 0}
+    - target: {fileID: 8948662756262756961, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+      propertyPath: m_Name
+      value: WaterTrailUpper
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+--- !u!198 &7118331944524787473 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 797609803600880183, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+  m_PrefabInstance: {fileID: 7627066780036943142}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7158185999836139111 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 760603584585827137, guid: ac5b3cc1ecba0cc46b029c4b8e2e438e, type: 3}
+  m_PrefabInstance: {fileID: 7627066780036943142}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8055000756647769991
 PrefabInstance:
