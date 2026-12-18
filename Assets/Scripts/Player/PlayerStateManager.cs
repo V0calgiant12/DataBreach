@@ -240,6 +240,15 @@ public class PlayerStateManager : MonoBehaviour
             _CurrentVolume = 1;
             _CurrentPitch = new Vector2(0.8f, 1.2f);
         }
+        else if (GroundCheck.Instance._IsLeaves)
+        {
+            Array.Resize(ref _CurrentFootstep,1);
+            _CurrentFootstep[0] = _GrassWalk;
+            _CurrentJump = _GrassJump;
+            _CurrentLand = _GrassFall;
+            _CurrentVolume = 0.8f;
+            _CurrentPitch = new Vector2(0.8f, 1.5f);
+        }
         else if(GroundCheck.Instance._IsWood)
         {
             Array.Resize(ref _CurrentFootstep,_WoodWalk.Length);

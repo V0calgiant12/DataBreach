@@ -7,14 +7,21 @@ public class GroundCheck : MonoBehaviour
     public bool _IsGrounded;
     public bool _IsStone;
     public bool _IsWood;
+    public bool _IsLeaves;
     public bool _InCutscene = false;
+    [SerializeField] private bool activelyColliding = false;
     public static GroundCheck Instance;
     private PlayerStateManager playerStateManager;
+    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
 
     void Start()
     {
         Instance = this;
         playerStateManager = transform.parent.GetComponent<PlayerStateManager>();
+    }
+    void Update()
+    {
+        activelyColliding = false;
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -26,53 +33,61 @@ public class GroundCheck : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
+        activelyColliding = true;
         //Debug.Log("Stay " + other.gameObject.CompareTag("Ground"));
         UpdateVariables(other);
     }
     private void OnTriggerExit2D(Collider2D other) 
     {
-        if (other.isTrigger == false && other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone") || other.gameObject.CompareTag("Wood"))
+        if (!activelyColliding && other.isTrigger == false && MultiTagCheck.CompareTags(other.gameObject,groundTags))
         {
             _IsGrounded = false;
         }
-        if (!_InCutscene)
-        {
-            if (other.gameObject.CompareTag("Stone") && playerStateManager.playerData.coyoteTimeCounter < 0)
-            {
-                _IsStone = false;
-            }
-        }
-    }
-    private void UpdateVariables(Collider2D other)
-    {
-        
         if (other.gameObject.CompareTag("Stone"))
-        {
-            _IsStone = true;
-        }
-        else
         {
             _IsStone = false;
         }
         if (other.gameObject.CompareTag("Wood"))
         {
-            _IsWood = true;
-        }
-        else
-        {
             _IsWood = false;
         }
-        if (!_InCutscene)
+        if (other.gameObject.CompareTag("Leaves"))
         {
-            playerStateManager.UpdateSounds();
+            _IsLeaves = false;
         }
-        if (other.isTrigger == false && (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood")))
+    }
+    private void UpdateVariables(Collider2D other)
+    {
+        GroundTypeCheck(other);
+        if (other.isTrigger == false && MultiTagCheck.CompareTags(other.gameObject,groundTags))
         {
             _IsGrounded = true;
         }
         else
         {
             _IsGrounded = false;
+        }
+        if (!_InCutscene)
+        {
+            playerStateManager.UpdateSounds();
+        }
+    }
+    private void GroundTypeCheck(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Stone"))
+        {
+            _IsStone = true;
+            return;
+        }
+        if (other.gameObject.CompareTag("Wood"))
+        {
+            _IsWood = true;
+            return;
+        }
+        if (other.gameObject.CompareTag("Leaves"))
+        {
+            _IsLeaves = true;
+            return;
         }
     }
 }

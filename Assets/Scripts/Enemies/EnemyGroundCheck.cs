@@ -9,9 +9,10 @@ public class EnemyGroundCheck : MonoBehaviour
     public bool _IsStone;
     public bool _IsWood;
     private bool delay = false;
+    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Ground") || other.gameObject.CompareTag("MovingPlatform") || other.gameObject.CompareTag("Stone") || other.gameObject.CompareTag("Wood"))
+        if (MultiTagCheck.CompareTags(other.gameObject,groundTags))
         {
             _IsGrounded = true;
         }
@@ -20,7 +21,7 @@ public class EnemyGroundCheck : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         //Debug.Log("Stay " + other.gameObject.CompareTag("Ground"));
-        if (other.gameObject.CompareTag("Ground") || other.gameObject.CompareTag("MovingPlatform") || other.gameObject.CompareTag("Stone") || other.gameObject.CompareTag("Wood") && !_IsGrounded)
+        if (MultiTagCheck.CompareTags(other.gameObject,groundTags) && !_IsGrounded)
         {
             _IsGrounded = true;
             if (!delay)
