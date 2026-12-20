@@ -8,6 +8,9 @@ public class ArcherIdle : ArcherAbstract
     }
     public override void UpdateState(ArcherStateManager archer)
     {
-        
+        if (archer.aggro)
+        {
+            archer.SwitchState(archer.AttackState);
+        }
     }
 }

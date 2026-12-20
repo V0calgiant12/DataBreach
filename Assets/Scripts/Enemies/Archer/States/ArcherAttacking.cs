@@ -9,6 +9,18 @@ public class ArcherAttacking : ArcherAbstract
     }
     public override void UpdateState(ArcherStateManager archer)
     {
+        if (!archer.aggro)
+        {
+            archer.SwitchState(archer.IdleState);
+        }
+        if(archer.currentArrowCd <= 0.8f && archer.projectileStatus[archer.currentProjectile])
+        {
+            //if(!archer.anim.GetBool("Attacking"))
+            //{
+            //    archer.PlayAttackSound();
+            //}
+            //archer.anim.SetBool("Attacking",true);
+        }
         if(archer.currentArrowCd < 0 && archer.projectileStatus[archer.currentProjectile])
         {
             ShootArrow(archer);

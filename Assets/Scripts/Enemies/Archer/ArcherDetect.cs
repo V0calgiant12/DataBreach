@@ -2,20 +2,19 @@ using UnityEngine;
 
 public class ArcherGoblinDetect : MonoBehaviour
 {
-    [SerializeField] private GoblinStateManager goblin;
-    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private ArcherStateManager archer;
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            goblin.aggro = true;
+            archer.aggro = true;
         }
     }
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            goblin.aggro = false;
+            archer.aggro = false;
         }
     }
     

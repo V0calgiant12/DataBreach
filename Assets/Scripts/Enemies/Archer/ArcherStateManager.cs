@@ -2,7 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class ArcherStateManager : MonoBehaviour
+public class ArcherStateManager : EnemyAbstract
 {
     [Header("States")]
     public ArcherAbstract currentState;
@@ -14,7 +14,9 @@ public class ArcherStateManager : MonoBehaviour
     [Header("References")]
     public Rigidbody2D archerRb;
     public Animator anim;
-    public Camera maincam;
+    public GameObject spriteHolder;
+    public EnemyHit enemyHit;
+    public EffectSound audioSource;
     [Header("Projectiles")]
     public GameObject[] projectiles;
     public bool[] projectileStatus;
@@ -22,11 +24,22 @@ public class ArcherStateManager : MonoBehaviour
     public float projectileStrength = 20;
     public float arrowCd = 2f;
     public float currentArrowCd = 0f;
+    [Header("Combat")]
+    public bool aggro = false;
+    [Header("Movement")]
+    public Vector2 StartPos;
+    [Header("Audio")]
+    public AudioClip archerDeath;
+    public AudioClip archerReady;
+    public AudioClip archerAttack;
+    public AudioClip archerAggro;
+    public AudioClip archerDeaggro;
+    private float audioCooldown = 0;
     
     void Start()
     {
+        StartPos = transform.position;
         currentState = IdleState;
-        SwitchState(AttackState);
         Array.Resize(ref projectileStatus,projectiles.Length);
     }
     public void SwitchState(ArcherAbstract state)
@@ -46,10 +59,53 @@ public class ArcherStateManager : MonoBehaviour
             projectileStatus[i] = !projectiles[i].activeInHierarchy;
         }
         currentState.UpdateState(this);
+        if(enemyHit.trackedHealth > 0)
+        {
+            GlobalUpdateState.UpdateState(this);
+        }
+        else
+        {
+            SwitchState(DeadState);
+        }
         if(currentProjectile > projectiles.Length - 1)
         {
             currentProjectile = 0;
         }
         currentArrowCd -= Time.deltaTime;
+    }
+    public override void OnGroundTouch()
+    {
+    }
+    public override void OnGroundLeave()
+    {
+    }
+    public override void OnHit()
+    {
+        
+    }
+    public void Aggro()
+    {
+        SwitchState(AttackState);
+    }
+    public void Deaggro()
+    {
+        SwitchState(IdleState);
+    }
+    public void PlaySound(AudioClip audio, float vol)
+    {
+        if(audioCooldown <= 0)
+        {
+            audioSource.PlaySound(audio,vol,1,1,1,transform.position);
+        }
+        audioCooldown = 0.25f;
+    }
+    public void Kill()
+    {
+        Destroy(gameObject);
+    }
+    
+    public void PlayAttackSound()
+    {
+        audioSource.PlaySound(archerAttack,1,1,1,1,transform.position);
     }
 }
