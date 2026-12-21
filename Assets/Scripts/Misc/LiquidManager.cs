@@ -11,7 +11,7 @@ public class LiquidManager : MonoBehaviour
 {
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LiquidTileData air;
-    [SerializeField] private List<LiquidTileData> tileDatas;
+    private List<LiquidTileData> tileDatas;
     private Dictionary<TileBase,LiquidTileData> dataFromTiles;
     public static LiquidManager Instance;
     void Start()
