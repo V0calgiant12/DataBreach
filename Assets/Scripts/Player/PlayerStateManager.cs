@@ -33,6 +33,7 @@ public class PlayerStateManager : MonoBehaviour
     private float baseLinearDamp;
     private float baseAngularDamp;
     [Header("Particles")]
+    public string[] queuedParticles;
     public ParticleSystem[] grassKickup;
     public ParticleSystem[] rockKickup;
     public ParticleSystem waterTrailUpper;
@@ -221,6 +222,10 @@ public class PlayerStateManager : MonoBehaviour
         }
         #endif
     }
+    void FixedUpdate()
+    {
+        PlayQueuedParticles();
+    }
     public void UpdateSounds()
     {
         if (GroundCheck.Instance._IsStone)
@@ -290,6 +295,40 @@ public class PlayerStateManager : MonoBehaviour
         {
             grassKickup[playerData.leftOrRight?0:1].Play();
         }
+    }
+    public void QueueParticle(string particleId)
+    {
+        Array.Resize(ref queuedParticles,queuedParticles.Length+1);
+        queuedParticles[queuedParticles.Length-1] = particleId; 
+    }
+    public void PlayQueuedParticles()
+    {
+        if(queuedParticles.Length == 0)
+        {
+            return;
+        }
+        for(int i = 0; i < queuedParticles.Length;i++)
+        {
+            switch(queuedParticles[i])
+            {
+                case("GroundedJump"):
+                    groundedJump.Emit(1);
+                    break;
+                case("DoubleJump"):
+                    doubleJump.Emit(1);
+                    break;
+                case("Land"):
+                    land.Emit(1);
+                    break;
+                case("SuperJump"):
+                    superJump.Play();
+                    break;
+                case("AngledJump"):
+                    angledJump.Emit(1);
+                    break;
+            }
+        }
+        Array.Resize(ref queuedParticles,0);
     }
     public void ResetGravity()
     {

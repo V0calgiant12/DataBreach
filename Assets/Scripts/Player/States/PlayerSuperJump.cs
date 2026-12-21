@@ -147,7 +147,7 @@ public class PlayerSuperJump : PlayerAbstract
             player.playerData.PlayerRb.linearVelocity = new Vector2(player.playerData.PlayerRb.linearVelocityX, jumpStrength * 0.8f);
             player.StartCoroutine(player.WaitUntilNotJumping());
             player.audioSource.PlaySound(player._AirJump,1,Random.Range(0.7f,1.4f),0,1,player.transform.position);
-            player.doubleJump.Play();
+            player.QueueParticle("DoubleJump");
             player.playerData.anim.SetBool(player.jumping, true);
             player.playerData.anim.SetBool(player.superJumping, false);
             player.playerData.doubleJumpAvailable = false;
@@ -169,7 +169,7 @@ public class PlayerSuperJump : PlayerAbstract
             player.playerData.doubleJumpAvailable = true;
             player.audioSource.PlaySound(player._NormalFall,1,Random.Range(0.7f,1.4f),0,1,player.transform.position);
             player.audioSource.PlaySound(player._CurrentLand,player._CurrentVolume,Random.Range(player._CurrentPitch.x,player._CurrentPitch.y),0,1,player.transform.position);
-            player.land.Play();
+            player.QueueParticle("Land");
             player.playerData.fastFallCounter = 0;
             changeYStartNextFall = true;
             player.SwitchState(player.IdleState);
@@ -199,7 +199,7 @@ public class PlayerSuperJump : PlayerAbstract
         if(UserInput.Instance.MovementInput.y > -0.5f)
         {
             player.playerData.PlayerRb.linearVelocity = new Vector2(4 * (player.playerData.leftOrRight? 1 : -1),(player.playerData.PlayerRb.linearVelocityY > 0 ? player.playerData.PlayerRb.linearVelocityY : 0) +jumpStrength);
-            player.superJump.Play();
+            player.QueueParticle("SuperJump");
             if(player.playerData.PlayerRb.linearVelocityY > 22.2f)
             {
                 player.playerData.PlayerRb.linearVelocityY = 22.2f;

@@ -206,7 +206,7 @@ public class PlayerAir : PlayerAbstract
                 player.playerData.anim.SetTrigger("next");
             }
             player.playerData.anim.SetBool(player.jumping, true);
-            player.doubleJump.Play();
+            player.QueueParticle("DoubleJump");
             player.playerData.doubleJumpAvailable = false;
             player.playerData.shortJumping = true;
             changeYStartNextFall = true;
@@ -262,11 +262,11 @@ public class PlayerAir : PlayerAbstract
                 player.forceSuperJump = false;
                 player.SwitchState(player.DashingState);
                 player.angledJump.gameObject.transform.localScale = new Vector3(player.playerData.leftOrRight?1:-1,1,1);
-                player.angledJump.Play();
+                player.QueueParticle("AngledJump");
             }
             else
             {
-                player.groundedJump.Play();
+                player.QueueParticle("GroundedJump");
             }
         }
         
@@ -288,7 +288,7 @@ public class PlayerAir : PlayerAbstract
             {
                 player.playerData.anim.SetBool(player.attacking, false);
             }
-            player.land.Play();
+            player.QueueParticle("Land");
             player.playerData.fastFallCounter = 0;
             player.SwitchState(player.IdleState);
             player.playerData.anim.SetBool(player.falling, false);

@@ -33,9 +33,17 @@ public class GroundCheck : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
-        activelyColliding = true;
-        //Debug.Log("Stay " + other.gameObject.CompareTag("Ground"));
-        UpdateVariables(other);
+        if(playerStateManager.playerData.PlayerRb.linearVelocityY < 0.1f)
+        {
+            activelyColliding = true;
+            //Debug.Log("Stay " + other.gameObject.CompareTag("Ground"));
+            UpdateVariables(other);
+        }
+        else
+        {
+            UpdateVariables(other);
+            _IsGrounded = false;
+        }
     }
     private void OnTriggerExit2D(Collider2D other) 
     {
