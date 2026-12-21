@@ -551,6 +551,9 @@ MonoBehaviour:
   knockback: {x: 9, y: 5}
   rotationDependant: 0
   ignoreIFrames: 0
+  damageEnemies: 0
+  breakBreakables: 0
+  enemyKnockbackMult: {x: 0, y: 0}
 --- !u!61 &1851772825548691997
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1246,8 +1249,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1032702753
+  m_SortingLayer: 1
   m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: b1a0edd67f745b841a545d9567fdfb3e, type: 3}
@@ -6867,7 +6870,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 349710059
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -7087,8 +7090,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1032702753
+  m_SortingLayer: 1
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a23562c667dc22d4da7b486fc5f1337b, type: 3}
