@@ -46,6 +46,7 @@ public class ArcherStateManager : EnemyAbstract
         TargetPos = StartPos;
         currentState = IdleState;
         Array.Resize(ref projectileStatus,projectiles.Length);
+        GlobalUpdateState.EnterState(this);
     }
     public void SwitchState(ArcherAbstract state)
     {

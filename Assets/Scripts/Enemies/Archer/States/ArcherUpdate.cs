@@ -6,7 +6,7 @@ public class ArcherUpdate : ArcherAbstract
     private float timer = 0;
     public override void EnterState(ArcherStateManager archer)
     {
-        
+        timer += Random.Range(0.0f,5.0f);
     }
     public override void UpdateState(ArcherStateManager archer)
     {
