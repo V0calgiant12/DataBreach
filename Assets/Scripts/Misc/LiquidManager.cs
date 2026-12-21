@@ -34,7 +34,7 @@ public class LiquidManager : MonoBehaviour
     public T GetTileVariable<T>(string var, Vector2 gridPosition)
     {
         TileBase tile = tilemap.GetTile(new Vector3Int((int)gridPosition.x,(int)(gridPosition.y-0.5f),0));
-        Debug.Log(new Vector3Int((int)gridPosition.x,(int)(gridPosition.y-0.5f),0));
+        
         if (tile == null)
         {
             FieldInfo field = air.GetType().GetField(var);
