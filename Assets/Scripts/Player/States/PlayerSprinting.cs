@@ -35,7 +35,7 @@ public class PlayerSprinting : PlayerAbstract
         // sprint right
         if (UserInput.Instance.MovementInput.x > 0.25f && player.playerData.movementAllowed)
         {
-            PlayerVelocity = new Vector2(player.playerData.playerSpeed, player.playerData.PlayerRb.linearVelocityY);
+            PlayerVelocity = new Vector2(player.playerData.playerSpeed*PlayerStateManager.Instance.playerData.liquidSpeedMulti, player.playerData.PlayerRb.linearVelocityY);
             player.playerData.PlayerRb.linearVelocity = PlayerVelocity + player.playerData.OffsetVelocity;
             player.playerData.leftOrRight = true;
             moving = true;
@@ -43,7 +43,7 @@ public class PlayerSprinting : PlayerAbstract
         // sprint left
         if (UserInput.Instance.MovementInput.x < -0.25f && player.playerData.movementAllowed)
         {
-            PlayerVelocity = new Vector2(-player.playerData.playerSpeed, player.playerData.PlayerRb.linearVelocityY);
+            PlayerVelocity = new Vector2(-player.playerData.playerSpeed*PlayerStateManager.Instance.playerData.liquidSpeedMulti, player.playerData.PlayerRb.linearVelocityY);
             player.playerData.PlayerRb.linearVelocity = PlayerVelocity + player.playerData.OffsetVelocity;
             player.playerData.leftOrRight = false;
             moving = true;
@@ -118,7 +118,7 @@ public class PlayerSprinting : PlayerAbstract
         if (player.playerData.jumpBufferCounter > 0)
         {
             player.playerData.anim.SetBool(player.sprinting, false);
-            player.playerData.PlayerRb.linearVelocity = new Vector2(player.playerData.PlayerRb.linearVelocityX, jumpStrength * PlayerStateManager.Instance.playerData.waterJumpMulti);
+            player.playerData.PlayerRb.linearVelocity = new Vector2(player.playerData.PlayerRb.linearVelocityX, jumpStrength * PlayerStateManager.Instance.playerData.liquidJumpMulti);
             player.playerData.jumpBufferCounter = 0;
             player.playerData.coyoteTimeCounter = 0;
             player.audioSource.PlaySound(player._NormalFall,1,Random.Range(0.7f,1.4f),0,1,player.transform.position);

@@ -12,6 +12,9 @@ public class WaterDetect : MonoBehaviour
     private float baseAngularDamp;
     private float splashDelay = 0.2f;
     private float delayTimer;
+    private float floatReference;
+    private RaycastHit2D lastSurfaceTouched;
+    private LiquidTileData.Liquid currentLiquid;
 
     void Start()
     {
@@ -28,12 +31,16 @@ public class WaterDetect : MonoBehaviour
     {
         if(other.gameObject.CompareTag("Water") && gameObject.CompareTag("Player"))
         {
+            Raycast();
+            currentLiquid = LiquidManager.Instance.GetTileVariable<LiquidTileData.Liquid>("liquid",lastSurfaceTouched.point);
             SpawnSplashParticles(other.gameObject);
             audioSource.PlaySound(waterLand,1f,Random.Range(0.8f,1.2f),0,1,transform.position);
             gameObject.GetComponent<PlayerStateManager>().playerData.inLiquid = true;
         }
         if(other.gameObject.CompareTag("Water") && gameObject.CompareTag("Enemy"))
         {
+            Raycast();
+            currentLiquid = LiquidManager.Instance.GetTileVariable<LiquidTileData.Liquid>("liquid",lastSurfaceTouched.point);
             SpawnSplashParticles(other.gameObject);
             audioSource.PlaySound(waterLand,0.8f,Random.Range(0.8f,1.2f),1,1,transform.position);
             switch(gameObject.name)
@@ -50,9 +57,10 @@ public class WaterDetect : MonoBehaviour
         
         if(other.gameObject.CompareTag("Water"))
         {
-            rb.gravityScale = baseGravity/2f;
-            rb.linearDamping = 2f;
-            rb.angularDamping = 2f;
+            currentLiquid = LiquidManager.Instance.GetTileVariable<LiquidTileData.Liquid>("liquid",lastSurfaceTouched.point);
+            rb.gravityScale = baseGravity*LiquidManager.Instance.GetTileVariable<float>("gravityMulti",lastSurfaceTouched.point);
+            rb.linearDamping = LiquidManager.Instance.GetTileVariable<float>("linearDamping",lastSurfaceTouched.point);
+            rb.angularDamping = LiquidManager.Instance.GetTileVariable<float>("angularDamping",lastSurfaceTouched.point);
             // Limit decent in water
             if(rb.linearVelocityY < -5)
             {
@@ -60,8 +68,8 @@ public class WaterDetect : MonoBehaviour
             }
             if (gameObject.CompareTag("Player"))
             {
-                PlayerStateManager.Instance.playerData.waterSpeedMulti = 0.25f;
-                PlayerStateManager.Instance.playerData.waterJumpMulti = 1f;
+                PlayerStateManager.Instance.playerData.liquidSpeedMulti = LiquidManager.Instance.GetTileVariable<float>("speedMulti",lastSurfaceTouched.point);
+                PlayerStateManager.Instance.playerData.liquidJumpMulti = LiquidManager.Instance.GetTileVariable<float>("jumpMulti",lastSurfaceTouched.point);
             }
             if (gameObject.CompareTag("Enemy"))
             {
@@ -70,16 +78,16 @@ public class WaterDetect : MonoBehaviour
                     case("Slime"):
                         SlimeStateManager SlimeStateManagerRef;
                         SlimeStateManagerRef = gameObject.GetComponent<SlimeStateManager>();
-                        SlimeStateManagerRef.waterSpeedMulti = 2f;
-                        SlimeStateManagerRef.waterJumpMulti = 1f;
+                        SlimeStateManagerRef.liquidSpeedMulti = 2f;
+                        SlimeStateManagerRef.liquidJumpMulti = 1f;
                         SlimeStateManagerRef.floating = true;
                         SlimeStateManagerRef.floatingType = SlimeStateManager.FloatingType.Liquid;
                         break;
                     case("Goblin"):
                         GoblinStateManager goblinStateManager;
                         goblinStateManager = gameObject.GetComponent<GoblinStateManager>();
-                        goblinStateManager.waterSpeedMulti = 0.5f;
-                        goblinStateManager.waterJumpMulti = 1f;
+                        goblinStateManager.liquidSpeedMulti = LiquidManager.Instance.GetTileVariable<float>("enemySpeedMulti",lastSurfaceTouched.point);
+                        goblinStateManager.liquidJumpMulti = LiquidManager.Instance.GetTileVariable<float>("enemyJumpMulti",lastSurfaceTouched.point);
                         break;
                 }
             }
@@ -89,6 +97,7 @@ public class WaterDetect : MonoBehaviour
     {
         if(other.gameObject.CompareTag("Water"))
         {
+            Raycast();
             SpawnSplashParticles(other.gameObject);
             rb.gravityScale = baseGravity;
             rb.linearDamping = baseLinearDamp;
@@ -96,8 +105,8 @@ public class WaterDetect : MonoBehaviour
             if (gameObject.CompareTag("Player"))
             {
                 audioSource.PlaySound(waterJump,1f,Random.Range(0.8f,1.2f),0,1,transform.position);
-                PlayerStateManager.Instance.playerData.waterSpeedMulti = 1f;
-                PlayerStateManager.Instance.playerData.waterJumpMulti = 1f;
+                PlayerStateManager.Instance.playerData.liquidSpeedMulti = 1f;
+                PlayerStateManager.Instance.playerData.liquidJumpMulti = 1f;
                 gameObject.GetComponent<PlayerStateManager>().playerData.inLiquid = false;
             }
             if (gameObject.CompareTag("Enemy"))
@@ -108,15 +117,15 @@ public class WaterDetect : MonoBehaviour
                     case("Slime"):
                         SlimeStateManager SlimeStateManagerRef;
                         SlimeStateManagerRef = gameObject.GetComponent<SlimeStateManager>();
-                        SlimeStateManagerRef.waterSpeedMulti = 1f;
-                        SlimeStateManagerRef.waterJumpMulti = 1f;
+                        SlimeStateManagerRef.liquidSpeedMulti = 1f;
+                        SlimeStateManagerRef.liquidJumpMulti = 1f;
                         SlimeStateManagerRef.floating = false;
                         return;
                     case("Goblin"):
                         GoblinStateManager goblinStateManager;
                         goblinStateManager = gameObject.GetComponent<GoblinStateManager>();
-                        goblinStateManager.waterSpeedMulti = 1f;
-                        goblinStateManager.waterJumpMulti = 1f;
+                        goblinStateManager.liquidSpeedMulti = 1f;
+                        goblinStateManager.liquidJumpMulti = 1f;
                         return;
                 }
             }
@@ -130,10 +139,21 @@ public class WaterDetect : MonoBehaviour
             return;
         }
         ParticleSpawner ps = other.GetComponent<ParticleSpawner>();
-        RaycastHit2D down = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y + 0.5f),Vector2.down,2.5f,LayerMask.GetMask("Water"));
-        Debug.DrawRay(new Vector2(transform.position.x, transform.position.y + 0.5f),Vector2.down*2.5f,Color.skyBlue);
-        ps.SpawnParticle("WaterSplash",new Vector2(transform.position.x, Mathf.Round(down.point.y)));
-        ps.SpawnParticle("BigSplash",new Vector2(transform.position.x, Mathf.Round(down.point.y)+0.6f));
+        if(currentLiquid == LiquidTileData.Liquid.Mud)
+        {
+            ps.SpawnParticle("MudSplash",new Vector2(transform.position.x, Mathf.Round(lastSurfaceTouched.point.y)));
+            ps.SpawnParticle("BigMudSplash",new Vector2(transform.position.x, Mathf.Round(lastSurfaceTouched.point.y)+0.6f));
+        }
+        else if(currentLiquid == LiquidTileData.Liquid.Water)
+        {
+            ps.SpawnParticle("WaterSplash",new Vector2(transform.position.x, Mathf.Round(lastSurfaceTouched.point.y)));
+            ps.SpawnParticle("BigSplash",new Vector2(transform.position.x, Mathf.Round(lastSurfaceTouched.point.y)+0.6f));
+        }
         delayTimer = 0;
+    }
+    private void Raycast()
+    {
+        lastSurfaceTouched = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y + 0.5f),Vector2.down,2.5f,LayerMask.GetMask("Water"));
+        Debug.DrawRay(new Vector2(transform.position.x, transform.position.y + 0.5f),Vector2.down*2.5f,Color.skyBlue);
     }
 }

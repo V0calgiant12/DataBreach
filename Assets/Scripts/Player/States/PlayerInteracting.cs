@@ -38,7 +38,7 @@ public class PlayerInteracting : PlayerAbstract
                 player.playerData.anim.SetBool(player.crouching, false);
                 break;
             case(PlayerStateManager.InteractControls.WalkLeft):
-                player.playerData.playerSpeed = 8*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 8*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = false;
                 player.playerData.PlayerRb.linearVelocityX = -player.playerData.playerSpeed;
                 player.playerData.anim.SetBool(player.moving, true);
@@ -52,7 +52,7 @@ public class PlayerInteracting : PlayerAbstract
                 }
                 break;
             case(PlayerStateManager.InteractControls.WalkRight):
-                player.playerData.playerSpeed = 8*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 8*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = true;
                 player.playerData.PlayerRb.linearVelocityX = player.playerData.playerSpeed;
                 player.playerData.anim.SetBool(player.moving, true);
@@ -66,7 +66,7 @@ public class PlayerInteracting : PlayerAbstract
                 }
                 break;
             case(PlayerStateManager.InteractControls.SprintLeft):
-                player.playerData.playerSpeed = 15*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 15*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = false;
                 player.playerData.PlayerRb.linearVelocityX = -player.playerData.playerSpeed;
                 player.playerData.anim.SetBool(player.moving, true);
@@ -80,7 +80,7 @@ public class PlayerInteracting : PlayerAbstract
                 }
                 break;
             case(PlayerStateManager.InteractControls.SprintRight):
-                player.playerData.playerSpeed = 15*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 15*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = true;
                 player.playerData.PlayerRb.linearVelocityX = player.playerData.playerSpeed;
                 player.playerData.anim.SetBool(player.moving, true);
@@ -96,7 +96,7 @@ public class PlayerInteracting : PlayerAbstract
             case(PlayerStateManager.InteractControls.FullJump):
                 if (GroundCheck.Instance._IsGrounded)
                 {
-                    player.playerData.PlayerRb.linearVelocityY = jumpStrength * PlayerStateManager.Instance.playerData.waterJumpMulti;
+                    player.playerData.PlayerRb.linearVelocityY = jumpStrength * PlayerStateManager.Instance.playerData.liquidJumpMulti;
                     JumpAudio(player);
                     player.playerData.anim.SetBool(player.jumping, true);
                     player.QueueParticle("GroundedJump");
@@ -108,12 +108,12 @@ public class PlayerInteracting : PlayerAbstract
                 state = PlayerStateManager.InteractControls.Stop;
                 break;
             case(PlayerStateManager.InteractControls.FullJumpRight):
-                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = true;
                 player.playerData.PlayerRb.linearVelocityX = player.playerData.playerSpeed;
                 if (GroundCheck.Instance._IsGrounded)
                 {
-                    player.playerData.PlayerRb.linearVelocityY = jumpStrength * PlayerStateManager.Instance.playerData.waterJumpMulti;
+                    player.playerData.PlayerRb.linearVelocityY = jumpStrength * PlayerStateManager.Instance.playerData.liquidJumpMulti;
                     JumpAudio(player);
                     player.playerData.anim.SetBool(player.jumping, true);
                     player.QueueParticle("GroundedJump");
@@ -130,12 +130,12 @@ public class PlayerInteracting : PlayerAbstract
                 }
                 break;
             case(PlayerStateManager.InteractControls.FullJumpLeft):
-                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = false;
                 player.playerData.PlayerRb.linearVelocityX = -player.playerData.playerSpeed;
                 if (GroundCheck.Instance._IsGrounded)
                 {
-                    player.playerData.PlayerRb.linearVelocityY = jumpStrength * PlayerStateManager.Instance.playerData.waterJumpMulti;
+                    player.playerData.PlayerRb.linearVelocityY = jumpStrength * PlayerStateManager.Instance.playerData.liquidJumpMulti;
                     JumpAudio(player);
                     player.playerData.anim.SetBool(player.jumping, true);
                     player.QueueParticle("GroundedJump");
@@ -153,7 +153,7 @@ public class PlayerInteracting : PlayerAbstract
             case(PlayerStateManager.InteractControls.ShortJump):
                 if (GroundCheck.Instance._IsGrounded)
                 {
-                    player.playerData.PlayerRb.linearVelocityY = jumpStrength/2 * PlayerStateManager.Instance.playerData.waterJumpMulti;
+                    player.playerData.PlayerRb.linearVelocityY = jumpStrength/2 * PlayerStateManager.Instance.playerData.liquidJumpMulti;
                     JumpAudio(player);
                     player.playerData.anim.SetBool(player.jumping, true);
                     player.QueueParticle("GroundedJump");
@@ -165,12 +165,12 @@ public class PlayerInteracting : PlayerAbstract
                 state = PlayerStateManager.InteractControls.Stop;
                 break;
             case(PlayerStateManager.InteractControls.ShortJumpRight):
-                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = true;
                 player.playerData.PlayerRb.linearVelocityX = player.playerData.playerSpeed;
                 if (GroundCheck.Instance._IsGrounded)
                 {
-                    player.playerData.PlayerRb.linearVelocityY = jumpStrength/2 * PlayerStateManager.Instance.playerData.waterJumpMulti;
+                    player.playerData.PlayerRb.linearVelocityY = jumpStrength/2 * PlayerStateManager.Instance.playerData.liquidJumpMulti;
                     JumpAudio(player);
                     player.playerData.anim.SetBool(player.jumping, true);
                     player.QueueParticle("GroundedJump");
@@ -187,12 +187,12 @@ public class PlayerInteracting : PlayerAbstract
                 }
                 break;
             case(PlayerStateManager.InteractControls.ShortJumpLeft):
-                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.waterSpeedMulti;
+                player.playerData.playerSpeed = 7*PlayerStateManager.Instance.playerData.liquidSpeedMulti;
                 player.playerData.leftOrRight = false;
                 player.playerData.PlayerRb.linearVelocityX = -player.playerData.playerSpeed;
                 if (GroundCheck.Instance._IsGrounded)
                 {
-                    player.playerData.PlayerRb.linearVelocityY = jumpStrength/2 * PlayerStateManager.Instance.playerData.waterJumpMulti;
+                    player.playerData.PlayerRb.linearVelocityY = jumpStrength/2 * PlayerStateManager.Instance.playerData.liquidJumpMulti;
                     JumpAudio(player);
                     player.playerData.anim.SetBool(player.jumping, true);
                     player.QueueParticle("GroundedJump");

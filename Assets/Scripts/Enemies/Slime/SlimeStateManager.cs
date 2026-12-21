@@ -10,9 +10,9 @@ public class SlimeStateManager : EnemyAbstract
 
     [Header("Settings")]
     public float jumpForce = 5f;      // Upward power
-    public float waterJumpMulti = 1f;
+    public float liquidJumpMulti = 1f;
     public float forwardForce = 1f;   // Horizontal power toward player
-    public float waterSpeedMulti = 1f;
+    public float liquidSpeedMulti = 1f;
     public float liquidFloatSpeed = 4f;
 
     [Header("Detection")]
@@ -126,7 +126,7 @@ public class SlimeStateManager : EnemyAbstract
         audioSource.PlaySound(_SlimeJump,0.8f,Random.Range(0.7f,1.3f),1,1,transform.position);
 
         // Apply a diagonal "Hop" force
-        slimeRb.AddForce(new Vector2((slimeLeftOrRight?1:-1) * forwardForce * waterSpeedMulti, jumpForce * waterJumpMulti), ForceMode2D.Impulse);
+        slimeRb.AddForce(new Vector2((slimeLeftOrRight?1:-1) * forwardForce * liquidSpeedMulti, jumpForce * liquidJumpMulti), ForceMode2D.Impulse);
         elapsed = 0;
         while(elapsed < 0.1)
         {
@@ -144,7 +144,7 @@ public class SlimeStateManager : EnemyAbstract
         while (elapsed < 0.2f)
         {
             slimeLeftOrRight = (player.position.x > transform.position.x) ? true : false;
-            slimeRb.AddForce(new Vector2((slimeLeftOrRight?1:-1) * forwardForce * waterSpeedMulti,0), ForceMode2D.Force);
+            slimeRb.AddForce(new Vector2((slimeLeftOrRight?1:-1) * forwardForce * liquidSpeedMulti,0), ForceMode2D.Force);
             if(Mathf.Abs(slimeRb.linearVelocityX) > 5f)
             {
                 slimeRb.linearVelocityX = (slimeLeftOrRight?1:-1) * 5f;

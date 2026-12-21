@@ -21,8 +21,8 @@ public class PlayerData : ScriptableObject
     public float basePlayerSpeed;
     public float playerSpeed;
     public float generalSpeedMulti = 1;
-    public float waterSpeedMulti = 1;
-    public float waterJumpMulti = 1;
+    public float liquidSpeedMulti = 1;
+    public float liquidJumpMulti = 1;
     public bool sprinting = false;
     public bool crouching = false;
     public bool doubleJumpAvailable = true;

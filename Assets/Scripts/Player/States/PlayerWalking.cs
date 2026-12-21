@@ -35,7 +35,7 @@ public class PlayerWalking : PlayerAbstract
         if (UserInput.Instance.MovementInput.x > 0.25f && player.playerData.movementAllowed)
         {
             currentAttack = PlayerStateManager.AttackType.forward;
-            PlayerVelocity = new Vector2(player.playerData.playerSpeed, player.playerData.PlayerRb.linearVelocityY);
+            PlayerVelocity = new Vector2(player.playerData.playerSpeed * PlayerStateManager.Instance.playerData.liquidSpeedMulti, player.playerData.PlayerRb.linearVelocityY);
             player.playerData.PlayerRb.linearVelocity = PlayerVelocity + player.playerData.OffsetVelocity;
             player.playerData.leftOrRight = true;
             player.playerData.anim.SetBool(player.moving, true);
@@ -45,7 +45,7 @@ public class PlayerWalking : PlayerAbstract
         if (UserInput.Instance.MovementInput.x < -0.25f && player.playerData.movementAllowed) 
         {
             currentAttack = PlayerStateManager.AttackType.forward;
-            PlayerVelocity = new Vector2(-player.playerData.playerSpeed, player.playerData.PlayerRb.linearVelocityY);
+            PlayerVelocity = new Vector2(-player.playerData.playerSpeed * PlayerStateManager.Instance.playerData.liquidSpeedMulti, player.playerData.PlayerRb.linearVelocityY);
             player.playerData.PlayerRb.linearVelocity = PlayerVelocity + player.playerData.OffsetVelocity;
             player.playerData.leftOrRight = false;
             player.playerData.anim.SetBool(player.moving, true);
@@ -162,7 +162,7 @@ public class PlayerWalking : PlayerAbstract
         {
             //Debug.Log("jump from walking");
             player.playerData.anim.SetBool(player.walking, false);
-            player.playerData.PlayerRb.linearVelocity = new Vector2(player.playerData.PlayerRb.linearVelocityX, jumpStrength * PlayerStateManager.Instance.playerData.waterJumpMulti);
+            player.playerData.PlayerRb.linearVelocity = new Vector2(player.playerData.PlayerRb.linearVelocityX, jumpStrength * PlayerStateManager.Instance.playerData.liquidJumpMulti);
             player.playerData.jumpBufferCounter = 0;
             player.playerData.coyoteTimeCounter = 0;
             player.audioSource.PlaySound(player._NormalJump,1,Random.Range(0.7f,1.4f),0,1,player.transform.position);
