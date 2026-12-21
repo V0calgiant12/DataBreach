@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class ArcherAttacking : ArcherAbstract
 {
+    int directionGetCd = 0; 
+    float direction;
     public override void EnterState(ArcherStateManager archer)
     {
     }
@@ -24,6 +26,17 @@ public class ArcherAttacking : ArcherAbstract
         if(archer.currentArrowCd < 0 && archer.projectileStatus[archer.currentProjectile])
         {
             ShootArrow(archer);
+        }
+        // Checks if the player is left (-1) or right (1) of the archer
+        if(directionGetCd == 0)
+        {
+            direction = PlayerStateManager.Instance.transform.position.x > archer.transform.position.x ? 1 : -1;
+            archer.spriteHolder.transform.localScale = new Vector3(direction,1,1);
+            directionGetCd = 20;
+        }
+        else
+        {
+            directionGetCd -= 1;
         }
     }
     public void ShootArrow(ArcherStateManager archer)
