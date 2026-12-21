@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 1985907641203928148}
   - component: {fileID: 4687916699476947501}
   - component: {fileID: 187802069036068824}
+  - component: {fileID: 7118093762805172463}
   m_Layer: 7
   m_Name: Arrow
   m_TagString: Untagged
@@ -234,6 +235,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9c375cfa1c327645bbf784a863be16f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowUpdate
+  particleId: ArrowDebris
+  particleSpawner: {fileID: 187802069036068824}
+  audioSource: {fileID: 7118093762805172463}
+  projectileLand: {fileID: 8300000, guid: 70ac60ad72113c44b9223f5dfa734ec3, type: 3}
 --- !u!61 &1985907641203928148
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -319,3 +324,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6f3fcce61a885469bf02d4fa65f7d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticleSpawner
+--- !u!114 &7118093762805172463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7914499639904721171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecd83e99770e60a4cb88f27c07e3179e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectSound
+  prefab: {fileID: 8734533203902538695, guid: b546d70ed2a00174299d1366a75185f3, type: 3}

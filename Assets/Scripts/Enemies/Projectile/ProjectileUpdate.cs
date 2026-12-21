@@ -1,9 +1,14 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ProjectileUpdate : MonoBehaviour
 {
     private Rigidbody2D projectileRb;
     private float projectileDir;
+    [SerializeField] private string particleId;
+    [SerializeField] private ParticleSpawner particleSpawner;
+    [SerializeField] private EffectSound audioSource;
+    [SerializeField] private AudioClip projectileLand;
     void Start()
     {
         projectileRb = GetComponent<Rigidbody2D>();
@@ -19,6 +24,8 @@ public class ProjectileUpdate : MonoBehaviour
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
+        audioSource.PlaySound(projectileLand,1,Random.Range(0.8f,1.2f),1,1,transform.position);
+        particleSpawner.SpawnParticle(particleId, transform.position);
         gameObject.SetActive(false);
     }
 }
