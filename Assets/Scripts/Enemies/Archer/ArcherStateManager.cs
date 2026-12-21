@@ -63,6 +63,10 @@ public class ArcherStateManager : EnemyAbstract
         {
             projectileStatus[i] = !projectiles[i].activeInHierarchy;
         }
+        if(currentProjectile > projectiles.Length - 1)
+        {
+            currentProjectile = 0;
+        }
         currentState.UpdateState(this);
         if(enemyHit.trackedHealth > 0)
         {
@@ -71,10 +75,6 @@ public class ArcherStateManager : EnemyAbstract
         else
         {
             SwitchState(DeadState);
-        }
-        if(currentProjectile > projectiles.Length - 1)
-        {
-            currentProjectile = 0;
         }
         anim.SetBool("Reload",projectileStatus[currentProjectile]);
         currentArrowCd -= Time.deltaTime;
