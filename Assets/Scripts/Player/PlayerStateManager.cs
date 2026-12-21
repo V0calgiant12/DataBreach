@@ -282,10 +282,10 @@ public class PlayerStateManager : MonoBehaviour
         }
         else if (playerData.inLiquid)
         {
-            waterTrailLower.Play();
+            //waterTrailLower.Play();
             if (WaterHeadDetect._Submerged)
             {
-                waterTrailUpper.Play();
+                //waterTrailUpper.Play();
             }
         }
         else if(GroundCheck.Instance._IsWood)
