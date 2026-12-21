@@ -28,6 +28,7 @@ public class ArcherStateManager : EnemyAbstract
     public float currentArrowCd = 0f;
     [Header("Combat")]
     public bool aggro = false;
+    public LayerMask layerMask;
     [Header("Movement")]
     public Vector2 StartPos;
     public Vector2 TargetPos;

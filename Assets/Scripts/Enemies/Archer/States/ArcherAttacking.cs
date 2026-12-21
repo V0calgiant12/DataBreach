@@ -16,7 +16,7 @@ public class ArcherAttacking : ArcherAbstract
             archer.SwitchState(archer.IdleState);
             archer.Deaggro();
         }
-        if(archer.currentArrowCd <= 1.25f && archer.projectileStatus[archer.currentProjectile])
+        if(archer.currentArrowCd <= 1.25f && archer.projectileStatus[archer.currentProjectile] && LOSCheck(archer.ArrowLaunchPoint.position,archer.layerMask))
         {
             archer.anim.SetBool("Attacking",true);
         }
@@ -56,5 +56,19 @@ public class ArcherAttacking : ArcherAbstract
         
         // Set Velocity to the direction the arrow is now facing.
         arrow.GetComponent<Rigidbody2D>().linearVelocity = -arrow.transform.up * archer.projectileStrength;
+    }
+    private bool LOSCheck(Vector2 start,LayerMask layerMask)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(start, PlayerStateManager.Instance.transform.position,layerMask);
+        Debug.DrawLine(start, PlayerStateManager.Instance.transform.position,Color.darkTurquoise);
+        Debug.Log(hit.collider,hit.collider);
+        if(hit.collider == null)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }
