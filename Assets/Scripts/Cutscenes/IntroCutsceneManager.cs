@@ -55,7 +55,7 @@ public class IntroCutsceneManager : GeneralCutsceneManager
         switch (number)
         {
             case(1):
-                textData.ChangeText(0,"The bit is no where in sight.",true);
+                textData.ChangeText(0,"The bit is nowhere in sight.",true);
                 textData._TextSpeed = 3;
                 textData._TextSound = bitSound;
                 StartCoroutine(WaitUntilTextCloses(0.5f,1f));
