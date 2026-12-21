@@ -11,6 +11,7 @@ public class ArcherIdle : ArcherAbstract
         if (archer.aggro)
         {
             archer.SwitchState(archer.AttackState);
+            archer.Aggro();
         }
     }
 }

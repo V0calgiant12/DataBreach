@@ -14,18 +14,15 @@ public class ArcherAttacking : ArcherAbstract
         if (!archer.aggro)
         {
             archer.SwitchState(archer.IdleState);
+            archer.Deaggro();
         }
-        if(archer.currentArrowCd <= 0.8f && archer.projectileStatus[archer.currentProjectile])
+        if(archer.currentArrowCd <= 1.25f && archer.projectileStatus[archer.currentProjectile])
         {
-            //if(!archer.anim.GetBool("Attacking"))
-            //{
-            //    archer.PlayAttackSound();
-            //}
-            //archer.anim.SetBool("Attacking",true);
+            archer.anim.SetBool("Attacking",true);
         }
         if(archer.currentArrowCd < 0 && archer.projectileStatus[archer.currentProjectile])
         {
-            ShootArrow(archer);
+            archer.anim.SetTrigger("Shoot");
         }
         // Checks if the player is left (-1) or right (1) of the archer
         if(directionGetCd == 0)
@@ -44,10 +41,13 @@ public class ArcherAttacking : ArcherAbstract
         // Initialize Arrow and set Variables
         GameObject arrow = archer.projectiles[archer.currentProjectile];
         Vector3 playerPos = PlayerStateManager.Instance.transform.position;
-        arrow.transform.position = archer.transform.position;
+        arrow.transform.position = archer.ArrowLaunchPoint.position;
         arrow.SetActive(true);
         archer.currentArrowCd = archer.arrowCd;
         archer.currentProjectile++;
+        archer.anim.SetBool("Attacking",false);
+        archer.anim.SetBool("ArrowAvailable",false);
+        archer.audioSource.PlaySound(archer.archerAttack,1,1,1,1,archer.transform.position);
 
         
         // Calculate distance in x relative to the arrow, then rotate the arrow in the direction of the player.

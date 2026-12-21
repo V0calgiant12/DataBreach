@@ -7,6 +7,7 @@ public class ArcherStateManager : EnemyAbstract
     [Header("States")]
     public ArcherAbstract currentState;
     public ArcherAttacking AttackState = new ArcherAttacking();
+    public ArcherHurt HurtState = new ArcherHurt();
     public ArcherUpdate GlobalUpdateState = new ArcherUpdate();
     public ArcherIdle IdleState = new ArcherIdle();
     //public GoblinHurt HurtState = new GoblinHurt();
@@ -15,6 +16,7 @@ public class ArcherStateManager : EnemyAbstract
     public Rigidbody2D archerRb;
     public Animator anim;
     public GameObject spriteHolder;
+    public Transform ArrowLaunchPoint;
     public EnemyHit enemyHit;
     public EffectSound audioSource;
     [Header("Projectiles")]
@@ -28,6 +30,8 @@ public class ArcherStateManager : EnemyAbstract
     public bool aggro = false;
     [Header("Movement")]
     public Vector2 StartPos;
+    public Vector2 TargetPos;
+    public float WanderDistance = 2;
     [Header("Audio")]
     public AudioClip archerDeath;
     public AudioClip archerReady;
@@ -39,6 +43,7 @@ public class ArcherStateManager : EnemyAbstract
     void Start()
     {
         StartPos = transform.position;
+        TargetPos = StartPos;
         currentState = IdleState;
         Array.Resize(ref projectileStatus,projectiles.Length);
     }
@@ -71,7 +76,9 @@ public class ArcherStateManager : EnemyAbstract
         {
             currentProjectile = 0;
         }
+        anim.SetBool("Reload",projectileStatus[currentProjectile]);
         currentArrowCd -= Time.deltaTime;
+        audioCooldown -= Time.deltaTime;
     }
     public override void OnGroundTouch()
     {
@@ -81,21 +88,28 @@ public class ArcherStateManager : EnemyAbstract
     }
     public override void OnHit()
     {
-        
+        SwitchState(HurtState);
     }
     public void Aggro()
     {
         SwitchState(AttackState);
+        PlayArcherSound(archerAggro);
     }
     public void Deaggro()
     {
         SwitchState(IdleState);
+        arrowCd = 0;
+        PlayArcherSound(archerDeaggro);
     }
-    public void PlaySound(AudioClip audio, float vol)
+    public void PlayWingSound(AudioClip audio)
+    {
+        audioSource.PlaySound(audio,0.3f,UnityEngine.Random.Range(0.7f,1.3f),1,1,transform.position);
+    }
+    public void PlayArcherSound(AudioClip audio)
     {
         if(audioCooldown <= 0)
         {
-            audioSource.PlaySound(audio,vol,1,1,1,transform.position);
+            audioSource.PlaySound(audio,1,1,1,1,transform.position);
         }
         audioCooldown = 0.25f;
     }
@@ -103,9 +117,8 @@ public class ArcherStateManager : EnemyAbstract
     {
         Destroy(gameObject);
     }
-    
-    public void PlayAttackSound()
+    public void ShootArrow()
     {
-        audioSource.PlaySound(archerAttack,1,1,1,1,transform.position);
+        AttackState.ShootArrow(this);
     }
 }
