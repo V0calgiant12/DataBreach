@@ -12,9 +12,8 @@ public class WaterDetect : MonoBehaviour
     private float baseAngularDamp;
     private float splashDelay = 0.2f;
     private float delayTimer;
-    private float floatReference;
-    private RaycastHit2D lastSurfaceTouched;
-    private LiquidTileData.Liquid currentLiquid;
+    [SerializeField] private RaycastHit2D lastSurfaceTouched;
+    [SerializeField] private LiquidTileData.Liquid currentLiquid;
 
     void Start()
     {
