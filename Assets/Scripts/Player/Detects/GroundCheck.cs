@@ -12,6 +12,7 @@ public class GroundCheck : MonoBehaviour
     [SerializeField] private bool activelyColliding = false;
     public static GroundCheck Instance;
     private PlayerStateManager playerStateManager;
+    [SerializeField] private Rigidbody2D rb;
     private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
 
     void Start()
@@ -33,7 +34,7 @@ public class GroundCheck : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
-        if(playerStateManager.playerData.PlayerRb.linearVelocityY < 0.1f)
+        if(rb.linearVelocityY < 0.1f || other.gameObject.CompareTag("MovingPlatform"))
         {
             activelyColliding = true;
             //Debug.Log("Stay " + other.gameObject.CompareTag("Ground"));

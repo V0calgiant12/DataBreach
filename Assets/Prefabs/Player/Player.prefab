@@ -1441,6 +1441,7 @@ MonoBehaviour:
   _IsLeaves: 0
   _InCutscene: 0
   activelyColliding: 0
+  rb: {fileID: 5254595327118261300}
 --- !u!50 &5815840524265208408
 Rigidbody2D:
   serializedVersion: 5
@@ -3292,6 +3293,7 @@ MonoBehaviour:
   comingFromDash: 0
   forceSuperJump: 0
   ricochetAvailable: 0
+  queuedParticles: []
   grassKickup:
   - {fileID: 1498209367853435502}
   - {fileID: 4032504842366428080}
@@ -3379,6 +3381,7 @@ MonoBehaviour:
   audioSource: {fileID: 5864785075377450772}
   waterLand: {fileID: 8300000, guid: 4715e8e5e7a201c40aac4bc37dd87cd1, type: 3}
   waterJump: {fileID: 8300000, guid: 9581ec88df273024f83abe1018d84d26, type: 3}
+  currentLiquid: 0
 --- !u!114 &5864785075377450772
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -47,6 +47,7 @@ public class VineCreator : MonoBehaviour
         vinePath = prefab.GetComponent<VineUpdater>().texturePath;
         RemoveVines();
         CreateVines();
+        GetComponent<VineLoader>().Refresh();
     }
     void RemoveVines()
     {
@@ -108,5 +109,15 @@ public class VineCreator : MonoBehaviour
         {
             
         }
+    }
+    public void GetVines(ref GameObject[] list)
+    {
+        GameObject[] vines = null;
+        Array.Resize(ref vines, transform.childCount);
+        for(int i = 0; i < transform.childCount; i++)
+        {
+            vines[i] = transform.GetChild(i).gameObject;
+        }
+        list = vines;
     }
 }
