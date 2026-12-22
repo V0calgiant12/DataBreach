@@ -18,7 +18,6 @@ public class ArcherStateManager : EnemyAbstract
     public GameObject spriteHolder;
     public Transform ArrowLaunchPoint;
     public EnemyHit enemyHit;
-    public EffectSound audioSource;
     [Header("Projectiles")]
     public GameObject[] projectiles;
     public bool[] projectileStatus;
@@ -34,6 +33,8 @@ public class ArcherStateManager : EnemyAbstract
     public Vector2 TargetPos;
     public float WanderDistance = 2;
     [Header("Audio")]
+    public EffectSound audioSource;
+    public AudioSource wingsAS;
     public AudioClip archerDeath;
     public AudioClip archerReady;
     public AudioClip archerAttack;
@@ -105,7 +106,8 @@ public class ArcherStateManager : EnemyAbstract
     }
     public void PlayWingSound(AudioClip audio)
     {
-        audioSource.PlaySound(audio,0.3f,UnityEngine.Random.Range(0.7f,1.3f),1,1,transform.position);
+        wingsAS.pitch = UnityEngine.Random.Range(0.7f,1.3f);
+        wingsAS.PlayOneShot(audio);
     }
     public void PlayArcherSound(AudioClip audio)
     {

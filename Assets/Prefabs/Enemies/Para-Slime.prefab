@@ -214,6 +214,9 @@ MonoBehaviour:
   knockback: {x: 7, y: 10}
   rotationDependant: 0
   ignoreIFrames: 0
+  damageEnemies: 0
+  breakBreakables: 0
+  enemyKnockbackMult: {x: 0, y: 0}
 --- !u!1 &1172246738268572851
 GameObject:
   m_ObjectHideFlags: 0
@@ -503,7 +506,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 0
-  MinDistance: 35
+  MinDistance: 20
   MaxDistance: 35
   Pan2D: 0
   rolloffMode: 2
@@ -577,7 +580,7 @@ AudioSource:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
+      time: 0.14285715
       value: 1.0042648
       inSlope: 0
       outSlope: 0
@@ -587,12 +590,12 @@ AudioSource:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0.79961586
-      inSlope: -0.33976042
-      outSlope: -0.33976042
+      value: 0
+      inSlope: -2.1847148
+      outSlope: -2.1847148
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.14942527
+      inWeight: 0.103927195
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
@@ -726,6 +729,7 @@ MonoBehaviour:
   hitSound: {fileID: 8300000, guid: 807bd5152a662ed4a9241939b4fef32d, type: 3}
   deathSound: {fileID: 8300000, guid: 0709a445dfc22cb4d8de281c203077b7, type: 3}
   volume: 1
+  pitchVariance: {x: 1, y: 1}
   health: 1
   knockbackReduction: {x: 1, y: 1}
   knockbackImmune: 0
