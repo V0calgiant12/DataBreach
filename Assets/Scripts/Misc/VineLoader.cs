@@ -16,6 +16,7 @@ public class VineLoader : MonoBehaviour
     }
     public void Refresh()
     {
+        vineCreator = GetComponent<VineCreator>();
         triggerArea.size = new Vector2(5, vineCreator.vineLength);
         triggerArea.offset = new Vector2(0, -triggerArea.size.y/2); 
         vineCreator.GetVines(ref vines);
