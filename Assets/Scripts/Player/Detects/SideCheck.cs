@@ -9,6 +9,7 @@ public class SideCheck : MonoBehaviour
     public bool _IsWood;
     public static SideCheck Instance;
     public GameObject collided;
+    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
     void Start()
     {
         Instance = this;
@@ -16,7 +17,7 @@ public class SideCheck : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         collided = other.gameObject;
-        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood"))
+        if (MultiTagCheck.CompareTags(other.gameObject,groundTags) && other.gameObject.name != "Platform")
         {
             playerData.ricochet = gameObject.name== "LeftSide" ? 1:2;
             if(Mathf.Abs(playerData.PlayerRb.linearVelocityX) > 1)
@@ -45,7 +46,7 @@ public class SideCheck : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         collided = other.gameObject;
-        if (other.gameObject.CompareTag("Ground")||other.gameObject.CompareTag("MovingPlatform")||other.gameObject.CompareTag("Stone")||other.gameObject.CompareTag("Wood"))
+        if (MultiTagCheck.CompareTags(other.gameObject,groundTags) && other.gameObject.name != "Platform")
         {
             playerData.ricochet = 0;
         }

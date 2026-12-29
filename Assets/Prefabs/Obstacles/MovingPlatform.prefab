@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 7766577048769788233}
   - component: {fileID: 1852762260603785715}
   m_Layer: 3
-  m_Name: Platform
+  m_Name: SolidPlatform
   m_TagString: MovingPlatform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -199,7 +199,7 @@ MonoBehaviour:
     m_Mesh: {fileID: 0}
     m_LocalBounds:
       m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 2, y: 0.5, z: 0}
+      m_Extent: {x: 3, y: 0.5, z: 0}
     m_EdgeProcessing: 1
     m_TrimEdge: 0
     m_FlipX: 0
