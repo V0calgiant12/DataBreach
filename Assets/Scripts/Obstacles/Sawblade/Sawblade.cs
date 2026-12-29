@@ -6,6 +6,7 @@ public class Sawblade : MonoBehaviour
 {
     [Header("Sawblade Settings:")]
     float activeDistance = 10f;
+    [Tooltip("How far up the sawblade goes from its starting position. (Starting position is 1 unit under the floor.)")]
     [SerializeField] private float upDistance = 1f;
     [Tooltip("Time it takes for the sawblade to make it from one side to the other.")]
     [SerializeField] private float sawbladeTime = 1;
