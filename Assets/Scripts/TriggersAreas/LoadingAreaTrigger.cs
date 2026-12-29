@@ -17,7 +17,10 @@ public class LoadingAreaTrigger : MonoBehaviour
     void Awake()
     {
         ObjectsAndEnemies.SetActive(false);
-        Grid.SetActive(false);
+        if(Grid != null)
+        {
+            Grid.SetActive(false);   
+        }
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -26,9 +29,12 @@ public class LoadingAreaTrigger : MonoBehaviour
         {
             Debug.Log("Loading New Area.", this);
             ObjectsAndEnemies.SetActive(true);
-            Grid.SetActive(true);   
+            if(Grid != null)
+            {
+                Grid.SetActive(true);
+            }
         }
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy") && Enemies != null)
         {
             other.gameObject.transform.SetParent(Enemies);
         }
@@ -39,7 +45,10 @@ public class LoadingAreaTrigger : MonoBehaviour
         if (other.gameObject.CompareTag("RealCamera"))
         {
             ObjectsAndEnemies.SetActive(false);
-            Grid.SetActive(false);   
+            if(Grid != null)
+            {
+                Grid.SetActive(false);   
+            }
         }
         if (other.gameObject.CompareTag("Enemy"))
         {
