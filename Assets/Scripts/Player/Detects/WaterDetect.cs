@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class WaterDetect : MonoBehaviour
 {
+    [Header("Options")]
+    [Tooltip("Whether or not to clamp the Y-Velocity of this object.")]
+    public bool LimitWaterDecent = true;
+    public bool SplashOnEnter = true;
+    public bool SplashOnExit = true;
     [Header("Water References:")]
     [SerializeField] private EffectSound audioSource;
     [SerializeField] private AudioClip waterLand;
@@ -32,16 +37,22 @@ public class WaterDetect : MonoBehaviour
         {
             Raycast();
             currentLiquid = LiquidManager.Instance.GetTileVariable<LiquidTileData.Liquid>("liquid",lastSurfaceTouched.point);
-            SpawnSplashParticles(other.gameObject);
-            audioSource.PlaySound(waterLand,1f,Random.Range(0.8f,1.2f),0,1,transform.position);
+            if (SplashOnEnter)
+            {
+                SpawnSplashParticles(other.gameObject);
+                audioSource.PlaySound(waterLand,1f,Random.Range(0.8f,1.2f),0,1,transform.position);
+            }
             gameObject.GetComponent<PlayerStateManager>().playerData.inLiquid = true;
         }
-        if(other.gameObject.CompareTag("Water") && gameObject.CompareTag("Enemy"))
+        if(other.gameObject.CompareTag("Water") && (gameObject.CompareTag("Enemy") || gameObject.CompareTag("Projectile")))
         {
             Raycast();
             currentLiquid = LiquidManager.Instance.GetTileVariable<LiquidTileData.Liquid>("liquid",lastSurfaceTouched.point);
-            SpawnSplashParticles(other.gameObject);
-            audioSource.PlaySound(waterLand,0.8f,Random.Range(0.8f,1.2f),1,1,transform.position);
+            if (SplashOnEnter)
+            {
+                SpawnSplashParticles(other.gameObject);
+                audioSource.PlaySound(waterLand,0.8f,Random.Range(0.8f,1.2f),1,1,transform.position);
+            }
             switch(gameObject.name)
             {
                 case("Slime"):
@@ -61,16 +72,17 @@ public class WaterDetect : MonoBehaviour
             rb.linearDamping = LiquidManager.Instance.GetTileVariable<float>("linearDamping",lastSurfaceTouched.point);
             rb.angularDamping = LiquidManager.Instance.GetTileVariable<float>("angularDamping",lastSurfaceTouched.point);
             // Limit decent in water
-            if(rb.linearVelocityY < -5)
+            float yVelocityLimit = LiquidManager.Instance.GetTileVariable<float>("yVelocityLimit",lastSurfaceTouched.point);
+            if(rb.linearVelocityY < yVelocityLimit && LimitWaterDecent)
             {
-                rb.linearVelocityY = -5f;
+                rb.linearVelocityY = yVelocityLimit;
             }
             if (gameObject.CompareTag("Player"))
             {
                 PlayerStateManager.Instance.playerData.liquidSpeedMulti = LiquidManager.Instance.GetTileVariable<float>("speedMulti",lastSurfaceTouched.point);
                 PlayerStateManager.Instance.playerData.liquidJumpMulti = LiquidManager.Instance.GetTileVariable<float>("jumpMulti",lastSurfaceTouched.point);
             }
-            if (gameObject.CompareTag("Enemy"))
+            if (gameObject.CompareTag("Enemy") || gameObject.CompareTag("Projectile"))
             {
                 switch(gameObject.name)
                 {
@@ -88,6 +100,10 @@ public class WaterDetect : MonoBehaviour
                         goblinStateManager.liquidSpeedMulti = LiquidManager.Instance.GetTileVariable<float>("enemySpeedMulti",lastSurfaceTouched.point);
                         goblinStateManager.liquidJumpMulti = LiquidManager.Instance.GetTileVariable<float>("enemyJumpMulti",lastSurfaceTouched.point);
                         break;
+                    case("Arrow"):
+                        rb.linearDamping *= 2;
+                        rb.angularDamping *= 2;
+                        break;
                 }
             }
         }
@@ -97,20 +113,29 @@ public class WaterDetect : MonoBehaviour
         if(other.gameObject.CompareTag("Water"))
         {
             Raycast();
-            SpawnSplashParticles(other.gameObject);
+            if (SplashOnExit)
+            {
+                SpawnSplashParticles(other.gameObject);
+            }
             rb.gravityScale = baseGravity;
             rb.linearDamping = baseLinearDamp;
             rb.angularDamping = baseAngularDamp;
             if (gameObject.CompareTag("Player"))
             {
-                audioSource.PlaySound(waterJump,1f,Random.Range(0.8f,1.2f),0,1,transform.position);
+                if (SplashOnExit)
+                {
+                    audioSource.PlaySound(waterJump,1f,Random.Range(0.8f,1.2f),0,1,transform.position);
+                }
                 PlayerStateManager.Instance.playerData.liquidSpeedMulti = 1f;
                 PlayerStateManager.Instance.playerData.liquidJumpMulti = 1f;
                 gameObject.GetComponent<PlayerStateManager>().playerData.inLiquid = false;
             }
-            if (gameObject.CompareTag("Enemy"))
+            if (gameObject.CompareTag("Enemy") || gameObject.CompareTag("Projectile"))
             {
-                audioSource.PlaySound(waterJump,0.5f,Random.Range(0.8f,1.2f),1,1,transform.position);
+                if (SplashOnExit)
+                {
+                    audioSource.PlaySound(waterJump,0.5f,Random.Range(0.8f,1.2f),1,1,transform.position);
+                }
                 switch(gameObject.name)
                 {
                     case("Slime"):
@@ -126,13 +151,15 @@ public class WaterDetect : MonoBehaviour
                         goblinStateManager.liquidSpeedMulti = 1f;
                         goblinStateManager.liquidJumpMulti = 1f;
                         return;
+                    case("Arrow"):
+                        break;
                 }
             }
         }
     }
     private void SpawnSplashParticles(GameObject other)
     {
-        if (gameObject.CompareTag("Enemy") && delayTimer < splashDelay)
+        if ((gameObject.CompareTag("Enemy") || gameObject.CompareTag("Projectile")) && delayTimer < splashDelay)
         {
             // Splash particle is on cooldown
             return;

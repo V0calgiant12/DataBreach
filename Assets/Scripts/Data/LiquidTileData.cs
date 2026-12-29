@@ -18,4 +18,6 @@ public class LiquidTileData : TileData
     public float jumpMulti;
     public float enemySpeedMulti;
     public float enemyJumpMulti;
+    [Tooltip("The value to clamp the Y-Velocity to.")]
+    public float yVelocityLimit;
 }

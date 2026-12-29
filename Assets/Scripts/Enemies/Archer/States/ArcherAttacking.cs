@@ -61,7 +61,7 @@ public class ArcherAttacking : ArcherAbstract
     {
         RaycastHit2D hit = Physics2D.Linecast(start, PlayerStateManager.Instance.transform.position,layerMask);
         Debug.DrawLine(start, PlayerStateManager.Instance.transform.position,Color.darkTurquoise);
-        Debug.Log(hit.collider,hit.collider);
+        //Debug.Log(hit.collider,hit.collider);
         if(hit.collider == null)
         {
             return true;
