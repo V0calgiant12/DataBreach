@@ -6,9 +6,10 @@ public class PlayerUpdate : PlayerAbstract
     public override void RunOnce(PlayerStateManager player)
     {
     }
-    public override void EnterState(PlayerStateManager player) // Start Function
+    public override void EnterState(PlayerStateManager player) // Start Function. Also gets called on Unpause.
     {
-        player.MainCamera.GetComponent<Camera>().orthographicSize = SettingsData.Instance._CameraZoom;
+        // Sets the camera size. (Reversed for the slider direction.)
+        player.MainCamera.GetComponent<Camera>().orthographicSize = 20 - SettingsData.Instance._CameraZoom;
         
     }
     public override void UpdateState(PlayerStateManager player) // Update Function
