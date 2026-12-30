@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlatformMover : MonoBehaviour
 {
     [Header("Moving Platform Settings:")]
+    [Tooltip("Higher is slower.")]
     public float moveSpeed = 0.1f;
     [Header("Moving Platform References:")]
     public GameObject Player;
