@@ -81,7 +81,7 @@ public class PlayerDashing : PlayerAbstract
         if(player.playerData.bufferedAtk > 0 && !player.playerData.anim.GetBool(player.attacking))
         {
             attacked = true;
-            player.playerData.iFrames = 0.084f;
+            player.playerData.iFrames = 0.3f;
             player.Attack(PlayerStateManager.AttackType.dashAir,true);
         }
         if (player.playerData.anim.GetBool(player.attacking))

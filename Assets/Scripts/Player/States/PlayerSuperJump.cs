@@ -106,6 +106,7 @@ public class PlayerSuperJump : PlayerAbstract
             player.StartCoroutine(DelayedBoost(player));
             player.Attack(PlayerStateManager.AttackType.jumpAttack,false);
             player.playerData.shortJumping = false;
+            player.playerData.iFrames = 0.3f;
             usedAttack = true;
         }
 

@@ -553,7 +553,7 @@ public class PlayerStateManager : MonoBehaviour
     {
         float elapsed = 0.001f;
         playerData.PlayerRb.linearVelocityX = 25 * ((playerData.PlayerRb.linearVelocityX > 0) ? 1 : -1);
-        playerData.iFrames = 1/60 * Mathf.Abs(Mathf.FloorToInt(20*playerData.liquidSpeedMulti)); // t=d/r, t=velocity/0.8f since velocity is multiplied by 0.8f every frame
+        playerData.iFrames = 0.4f; // t=d/r, t=velocity/0.8f since velocity is multiplied by 0.8f every frame
         while ((playerData.leftOrRight ? playerData.PlayerRb.linearVelocityX > 3f:playerData.PlayerRb.linearVelocityX < -3f) || elapsed > 0.6f)
         {
             elapsed += Time.deltaTime;
