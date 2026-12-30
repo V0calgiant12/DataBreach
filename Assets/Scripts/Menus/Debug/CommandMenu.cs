@@ -14,7 +14,7 @@ public class CommandMenu : MonoBehaviour
     [SerializeField] private string[] previousCommands;
     private int previousCommandIndex;
     private bool darkmode = false;
-    public string[] CommandList {get;} = {"help","save","loadscene <int>","sethealth <int>","setmaxhealth <int>","setcheckpoint <x> <y>","tp <x> <y>","reload","resetcheckpoint","return","darkMode <bool>","givecoin","takecoin","shake <float> <float>","burstshake <float> <float> <bool> <float>","forcefps <int>"}; 
+    public string[] CommandList {get;} = {"help","save","loadscene <int>","sethealth <int>","heal","setmaxhealth <int>","setcheckpoint <x> <y>","tp <x> <y>","reload","resetcheckpoint","return","darkMode <bool>","givecoin","takecoin","shake <float> <float>","burstshake <float> <float> <bool> <float>","forcefps <int>","invincible <bool>"}; 
     void Start()
     {
         Array.Resize(ref previousCommands,1);
@@ -157,6 +157,12 @@ public class CommandMenu : MonoBehaviour
                 else
                 {
                     LogOutput("ERROR: Invalid health amount.");
+                }
+                return;
+            case("heal"):
+                {
+                    playerData.playerHealth = playerData.maxHealth;
+                    LogOutput("Set player health to max.");
                 }
                 return;
             case("setmaxhealth"):
@@ -423,6 +429,17 @@ public class CommandMenu : MonoBehaviour
                     LogOutput("ERROR: Number not provided or invalid. Must be int.");
                 }
                 return;
+            case("invincible"):
+                if(bool.TryParse(commandSplit[1], out state))
+                {
+                    playerData.invincible = state;
+                }
+                else
+                {
+                    playerData.invincible = !playerData.invincible;
+                }
+                LogOutput("Set player invincible state to " + playerData.invincible + ".");
+                return;
         }
         if(commandInput != "")
         {
@@ -458,7 +475,7 @@ public class CommandMenu : MonoBehaviour
             GameObject.Find("Loading Area 1").GetComponent<LightingAreaTrigger>().RefreshActiveLight();
         }
         globalLight2D.GetComponent<Light2D>().enabled = !darkmode;
-        LogOutput("Set dark mode to " + darkmode);
+        LogOutput("Set dark mode to " + darkmode + ".");
     }
     public bool CurrentSceneIsALevel()
     {

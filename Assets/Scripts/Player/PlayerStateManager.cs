@@ -203,17 +203,7 @@ public class PlayerStateManager : MonoBehaviour
         playerData.bufferedAtk -= Time.deltaTime;
         playerData.iFrames -= Time.deltaTime;
 
-        if(Input.GetKeyDown(KeyCode.P) && Input.GetKey(KeyCode.F3))
-        {
-            if (playerData.invincible)
-            {
-                MakeInvincible(true, false);
-            }
-            else
-            {
-                MakeInvincible(true, true);
-            }
-        }
+        InvincibleUpdate(true);
 
         #if UNITY_EDITOR
         if(Input.GetKeyDown(KeyCode.F3))
@@ -476,17 +466,15 @@ public class PlayerStateManager : MonoBehaviour
             PlayerFlash(1,0);
         }
     }
-    public void MakeInvincible(bool rainbow, bool state)
+    public void InvincibleUpdate(bool rainbow)
     {
-        if (!state)
+        if (!playerData.invincible)
         {
-            playerData.invincible = false;
             PlayerColor.rainbow = false;
             Barrier.SetActive(false);
         }
         else
         {
-            playerData.invincible = true;
             if (rainbow)
             {
                 PlayerColor.rainbow = true;
