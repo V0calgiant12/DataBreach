@@ -18,7 +18,7 @@ public class PlayerDashing : PlayerAbstract
         player.playerData.playerSpeed = 12;
         player.playerData.basePlayerSpeed = 12;
         player.playerData.PlayerRb.gravityScale = 0;
-        dashTimer = 0.34f;
+        dashTimer = 0.33f;
         player.playerData.resetVelocity = false;
         player.comingFromDash = true;
         player.playerData.shortJumping = false;
@@ -78,7 +78,7 @@ public class PlayerDashing : PlayerAbstract
         }
 
         // Air Dash Attack
-        if(player.playerData.bufferedAtk > 0 && !player.playerData.anim.GetBool(player.attacking))
+        if(player.playerData.bufferedAtk > 0 && !player.playerData.anim.GetBool(player.attacking) && !attacked)
         {
             attacked = true;
             player.playerData.iFrames = 0.3f;
@@ -94,8 +94,8 @@ public class PlayerDashing : PlayerAbstract
 
         // Early Cancel (from external factors)
         {
-            // Hit a wall or in a liquid
-            if((player.playerData.ricochet > 0 && dashTimer < 0.25) || player.playerData.inLiquid)
+            // Hit a wall, starts moving the other direction, or in a liquid
+            if((player.playerData.ricochet > 0 && dashTimer < 0.25)|| (player.playerData.leftOrRight? player.playerData.PlayerRb.linearVelocityX < 0 : player.playerData.PlayerRb.linearVelocityX > 0) || player.playerData.inLiquid)
             {
                 Debug.Log("Early Cancel");
                 player.SwitchState(player.AirState);

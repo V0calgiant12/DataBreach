@@ -3902,7 +3902,7 @@ ParticleSystem:
     radiusScale: 1
     collidesWith:
       serializedVersion: 2
-      m_Bits: 8
+      m_Bits: 24
     maxCollisionShapes: 256
     quality: 0
     voxelSize: 0.5
@@ -4912,7 +4912,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 349710059
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: -15
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -4971,6 +4971,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e7edb36de6cf67e42b5f6e348b3949a5, type: 3}
   - {fileID: 8300000, guid: 144b9182745949041a9b1e36febc5085, type: 3}
   ps: {fileID: 8640994478227604221}
+  pitch: {x: 1, y: 1}
+  soundCd: 0.1
 --- !u!114 &4210528373598892545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9848,7 +9850,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 349710059
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: -16
   m_MaskInteraction: 0
   m_RenderMode: 0

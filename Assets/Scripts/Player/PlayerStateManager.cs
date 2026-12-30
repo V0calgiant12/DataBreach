@@ -429,6 +429,7 @@ public class PlayerStateManager : MonoBehaviour
                     StartCoroutine(NoMovingWhileAttack());
                     break;
                 case(AttackType.dashAir):
+                    Debug.Log(currentState);
                     playerData.anim.SetInteger(attackId,6);
                     break;
                 case(AttackType.jumpAttack):
