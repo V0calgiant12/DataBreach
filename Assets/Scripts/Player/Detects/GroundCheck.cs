@@ -8,12 +8,13 @@ public class GroundCheck : MonoBehaviour
     public bool _IsStone;
     public bool _IsWood;
     public bool _IsLeaves;
+    public bool _IsComputer;
     public bool _InCutscene = false;
     [SerializeField] private bool activelyColliding = false;
     public static GroundCheck Instance;
     private PlayerStateManager playerStateManager;
     [SerializeField] private Rigidbody2D rb;
-    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
+    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves","ComputerTile"};
 
     void Start()
     {
@@ -64,6 +65,10 @@ public class GroundCheck : MonoBehaviour
         {
             _IsLeaves = false;
         }
+        if (other.gameObject.CompareTag("ComputerTile"))
+        {
+            _IsComputer = false;
+        }
     }
     private void UpdateVariables(Collider2D other)
     {
@@ -96,6 +101,11 @@ public class GroundCheck : MonoBehaviour
         if (other.gameObject.CompareTag("Leaves"))
         {
             _IsLeaves = true;
+            return;
+        }
+        if (other.gameObject.CompareTag("ComputerTile"))
+        {
+            _IsComputer = true;
             return;
         }
     }

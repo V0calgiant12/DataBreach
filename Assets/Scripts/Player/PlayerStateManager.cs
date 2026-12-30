@@ -254,6 +254,15 @@ public class PlayerStateManager : MonoBehaviour
             _CurrentVolume = 1;
             _CurrentPitch = new Vector2(0.7f, 1.4f);
         }
+        else if (GroundCheck.Instance._IsComputer)
+        {
+            Array.Resize(ref _CurrentFootstep,1);
+            _CurrentFootstep[0] = _StoneWalk;
+            _CurrentJump = _StoneJump;
+            _CurrentLand = _StoneFall;
+            _CurrentVolume = 1;
+            _CurrentPitch = new Vector2(0.6f, 1.3f);
+        }
         else
         {
             Array.Resize(ref _CurrentFootstep,1);
@@ -279,6 +288,9 @@ public class PlayerStateManager : MonoBehaviour
             }
         }
         else if(GroundCheck.Instance._IsWood)
+        {
+        }
+        else if(GroundCheck.Instance._IsComputer)
         {
         }
         else

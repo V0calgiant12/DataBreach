@@ -9,7 +9,7 @@ public class EnemyGroundCheck : MonoBehaviour
     public bool _IsStone;
     public bool _IsWood;
     private bool delay = false;
-    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
+    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves","ComputerTile"};
     private void OnTriggerStay2D(Collider2D other)
     {
         if (MultiTagCheck.CompareTags(other.gameObject,groundTags))

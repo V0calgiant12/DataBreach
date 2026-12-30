@@ -9,7 +9,7 @@ public class SideCheck : MonoBehaviour
     public bool _IsWood;
     public static SideCheck Instance;
     public GameObject collided;
-    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves"};
+    private string[] groundTags = {"Ground","Stone","Wood","MovingPlatform","Leaves","ComputerTile"};
     void Start()
     {
         Instance = this;

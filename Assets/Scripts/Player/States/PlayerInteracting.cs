@@ -209,7 +209,7 @@ public class PlayerInteracting : PlayerAbstract
                 break;
         }
         // Audio
-        if((audioTimer == 0.18f && (state == PlayerStateManager.InteractControls.WalkLeft || state == PlayerStateManager.InteractControls.WalkRight)) || (audioTimer == 0.08f && (state == PlayerStateManager.InteractControls.SprintLeft || state == PlayerStateManager.InteractControls.SprintRight)))
+        if((audioTimer >= 0.18f && (state == PlayerStateManager.InteractControls.WalkLeft || state == PlayerStateManager.InteractControls.WalkRight)) || (audioTimer >= 0.15f && (state == PlayerStateManager.InteractControls.SprintLeft || state == PlayerStateManager.InteractControls.SprintRight)))
         {
             if(!player.playerData.inLiquid)
             {
