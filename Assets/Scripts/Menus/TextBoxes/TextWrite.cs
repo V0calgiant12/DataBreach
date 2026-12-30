@@ -123,7 +123,7 @@ public class TextWrite : MonoBehaviour
             if(waitTime <= 0)
             {
                 waitTime = 1f/60f * _TextSpeed;
-                Debug.Log(waitTime);
+                //Debug.Log(waitTime);
                 if(char.ToString(_TextInput[characterNum]) == "." || char.ToString(_TextInput[characterNum]) == "," || char.ToString(_TextInput[characterNum]) == ";" || char.ToString(_TextInput[characterNum]) == "?" || char.ToString(_TextInput[characterNum]) == "!")
                 {
                     waitTime = 1f/60f * _TextSpeed * 3;

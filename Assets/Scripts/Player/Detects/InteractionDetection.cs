@@ -36,15 +36,15 @@ public class InteractionDetection : MonoBehaviour
                 InteractableData data = colliderOther.gameObject.GetComponent<InteractableData>();
                 indicator.enabled = false;
                 ambientLight.enabled = false;
+                TextData textData = colliderOther.gameObject.GetComponent<TextData>();
                 switch (data._TypeId)
                 {
                     case(0):
                         player.Interact(PlayerStateManager.InteractControls.Stop,0);
                         TextWrite.Instance.WriteText(colliderOther.gameObject.GetComponent<TextData>());
-                        break;
+                        return;
                     case(1):
                         player.Interact(PlayerStateManager.InteractControls.Stop,0);
-                        TextData textData = colliderOther.gameObject.GetComponent<TextData>();
                         if (PlayerStateManager.Instance.playerData.hasHeartCoin)
                         {
                             textData.ChangeText(3,"Hey, is that a Heart Coin you got there?",false);
@@ -57,8 +57,38 @@ public class InteractionDetection : MonoBehaviour
                             textData._DecisionAfterText = false;
                         }
                         TextWrite.Instance.WriteText(textData);
-
-                        break;
+                        return;
+                    
+                    case(2):
+                        player.Interact(PlayerStateManager.InteractControls.Stop,0);
+                        if (PlayerStateManager.Instance.playerData.hasHeartCoin)
+                        {
+                            textData.ChangeText(3,"Oh? You already got one it seems!",false);
+                            textData.ChangeText(4,"I can use it on ya if you'd like.<br>Y'know, before you lose it.",false);
+                            textData._DecisionAfterText = true;
+                        }
+                        else
+                        {
+                            textData.TrimPages(3);
+                            textData._DecisionAfterText = false;
+                        }
+                        TextWrite.Instance.WriteText(textData);
+                        return;
+                    case(3):
+                        player.Interact(PlayerStateManager.InteractControls.Stop,0);
+                        if (PlayerStateManager.Instance.playerData.hasHeartCoin)
+                        {
+                            textData.ChangeText(4,"Sayyyy, is that a Heart Coin you got there?",false);
+                            textData.ChangeText(5,"Do you mind if I use it on you?",false);
+                            textData._DecisionAfterText = true;
+                        }
+                        else
+                        {
+                            textData.TrimPages(4);
+                            textData._DecisionAfterText = false;
+                        }
+                        TextWrite.Instance.WriteText(textData);
+                        return;
                 }
                 
             }
